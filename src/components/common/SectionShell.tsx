@@ -42,7 +42,7 @@ export function SectionShell({
       aria-labelledby={isPresent ? headingId : undefined}
       data-section-scroller
       data-active={isPresent}
-      className={`no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-y-auto overscroll-contain px-6 pt-20 pb-24 sm:px-10 lg:px-16 lg:pt-20 lg:pb-8 ${
+      className={`no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-y-auto overscroll-contain px-6 pt-24 pb-24 sm:px-10 sm:pt-28 lg:px-16 lg:pt-28 lg:pb-8 ${
         allowScroll ? 'lg:overflow-y-auto' : 'lg:overflow-hidden'
       }`}
     >

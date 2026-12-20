@@ -20,6 +20,10 @@ export function ProjectsPage() {
     PROJECTS_DATA.entries.find((p) => p.id === selectedId) ??
     PROJECTS_DATA.entries[0]
 
+  const completedProjects = PROJECTS_DATA.entries.filter(
+    (p) => p.status !== 'upcoming',
+  )
+
   return (
     <SectionShell
       id="projects"
@@ -30,14 +34,20 @@ export function ProjectsPage() {
         <MorphWords text={PROJECTS_DATA.intro} />
       </p>
 
-      <div className="mx-auto mt-7 grid max-w-6xl items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-        {/* Left Side: Selected Project Dossier */}
-        <div className="order-2 lg:order-1">
+      {/* Mobile / Tablet: Normal scrollable project cards (map hidden) */}
+      <div className="mx-auto mt-6 grid max-w-2xl gap-4 lg:hidden">
+        {completedProjects.map((project) => (
+          <ProjectDossierCard key={project.id} project={project} compact />
+        ))}
+      </div>
+
+      {/* Desktop: Left Dossier + Right Interactive Ancient Map */}
+      <div className="mx-auto mt-7 hidden max-w-6xl items-stretch gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+        <div>
           {selectedProject && <ProjectDossierCard project={selectedProject} />}
         </div>
 
-        {/* Right Side: Interactive Assassin's Creed-style Ancient Map */}
-        <div className="order-1 lg:order-2">
+        <div>
           <AncientProjectMap
             projects={PROJECTS_DATA.entries}
             selectedId={selectedId}
