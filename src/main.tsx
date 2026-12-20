@@ -1,10 +1,23 @@
+import { MotionConfig } from 'framer-motion'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { App } from './App'
+import { NavigationProvider } from './context/NavigationProvider'
+import { ThemeProvider } from './themes/ThemeProvider'
+import './styles/index.css'
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')
+if (!container) throw new Error('Missing #root element in index.html')
+
+createRoot(container).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <NavigationProvider>
+        {/* Turns off movement, including the shared image, for reduced motion. */}
+        <MotionConfig reducedMotion="user">
+          <App />
+        </MotionConfig>
+      </NavigationProvider>
+    </ThemeProvider>
   </StrictMode>,
 )

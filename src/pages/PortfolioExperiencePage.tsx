@@ -1,0 +1,82 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
+import { AmbientBackground } from '../components/common/AmbientBackground'
+import { Button } from '../components/common/Button'
+import { ThemePreviewCard } from '../components/selection/ThemePreviewCard'
+import { PROFILE } from '../data/profile'
+import { useTheme } from '../hooks/useTheme'
+import { THEME_LIST } from '../themes/theme.config'
+
+export interface PortfolioExperiencePageProps {
+  onEnter: () => void
+}
+
+export function PortfolioExperiencePage({ onEnter }: PortfolioExperiencePageProps) {
+  const { experienceTheme, setExperienceTheme, themeConfig } = useTheme()
+  const reducedMotion = useReducedMotion()
+
+  return (
+    <main className="backdrop relative flex h-dvh w-full flex-col overflow-y-auto px-4 py-8 sm:px-8 sm:py-10">
+      <AmbientBackground />
+
+      {/* Subtle astronomical circles & perspective grid floor matching the monolith scene */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden opacity-45"
+      >
+        <div
+          className="absolute inset-x-0 bottom-0 h-56"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+            transform: 'perspective(420px) rotateX(62deg)',
+            transformOrigin: 'bottom center',
+            maskImage: 'linear-gradient(to top, black 25%, transparent 95%)',
+          }}
+        />
+      </div>
+
+      <motion.div
+        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 m-auto w-full max-w-4xl"
+      >
+        <div className="text-center">
+          <p className="text-xs font-semibold tracking-[0.32em] text-accent uppercase">
+            {PROFILE.name} · Portfolio Experience
+          </p>
+          <h1 className="font-display mt-2.5 text-3xl font-bold tracking-tight sm:text-5xl">
+            Choose Your Portfolio Experience
+          </h1>
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-muted sm:text-base">
+            Select a visual experience to explore my portfolio.
+          </p>
+        </div>
+
+        <div className="mt-8 grid place-items-center gap-6 sm:grid-cols-3 lg:gap-8">
+          {THEME_LIST.map((theme) => (
+            <ThemePreviewCard
+              key={theme.id}
+              theme={theme}
+              selected={experienceTheme === theme.id}
+              onSelect={() => setExperienceTheme(theme.id)}
+            />
+          ))}
+        </div>
+
+        <div className="mt-7 flex flex-col items-center gap-2.5 text-center">
+          <Button onClick={onEnter} className="px-8 py-3 text-base">
+            Enter Portfolio
+            <ArrowRight aria-hidden className="size-4" />
+          </Button>
+          <p className="text-xs text-muted">
+            Selected experience: <span className="font-semibold text-fg">{themeConfig.name}</span> —{' '}
+            {themeConfig.description}
+          </p>
+        </div>
+      </motion.div>
+    </main>
+  )
+}

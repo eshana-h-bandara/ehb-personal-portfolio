@@ -109,3 +109,9 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Move only About section content upward */
+#about > div {
+  position: relative;
+  top: -32px;
+}

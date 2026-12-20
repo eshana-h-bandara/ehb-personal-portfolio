@@ -1,6 +1,5 @@
-
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-experience="ancient">
   <head>
     <meta charset="UTF-8" />
 
@@ -16,20 +15,24 @@
       content="Eshana H Bandara | Software Engineering Student and Aspiring Software Engineer"
     />
 
-    <title>EHB | Personal Portfolio</title>
+    <title>EHB | Eshana H Bandara — Portfolio</title>
+
+    <!-- Progressive font enhancement for Futuristic Tech & body copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Prevent theme flash when loading -->
     <script>
       try {
-        var t = localStorage.getItem('ehb-theme')
-
-        if (
-          t === 'dark' ||
-          (t !== 'light' &&
-            matchMedia('(prefers-color-scheme: dark)').matches)
-        ) {
-          document.documentElement.classList.add('dark')
+        var exp = localStorage.getItem('ehb-selected-theme')
+        if (exp === 'ancient' || exp === 'professional' || exp === 'futuristic') {
+          document.documentElement.setAttribute('data-experience', exp)
         }
+        document.documentElement.classList.add('dark')
       } catch (e) {}
     </script>
   </head>

@@ -1,0 +1,167 @@
+/*
+ * Dual Experience Theme Tokens (with Light & Dark mode support)
+ * - Ancient Cinematic ([data-experience="ancient"])
+ * - Futuristic Tech   ([data-experience="futuristic"])
+ */
+:root,
+:root[data-experience='ancient'] {
+  /* Ancient Cinematic — Light (Aged Parchment) */
+  --black: #080706;
+  --charcoal-900: #110e0b;
+  --charcoal-700: #24201a;
+  --gold-300: #e0c27e;
+  --gold-500: #c5a059;
+  --gold-800: #70511a;
+  --parchment-100: #f5eedf;
+  --parchment-200: #eae0ca;
+  --stone-400: #bcb19b;
+  --ink-600: #584d3b;
+
+  --bg: var(--parchment-200);
+  --bg-elevated: var(--parchment-100);
+  --fg: var(--charcoal-700);
+  --muted: var(--ink-600);
+  --accent: var(--gold-800);
+  --accent-secondary: var(--gold-500);
+  --on-accent: #fff8e7;
+  --accent-soft: rgb(112 81 26 / 0.12);
+  --line: rgb(112 81 26 / 0.28);
+  --glass: rgb(255 250 238 / 0.54);
+  --glass-strong: rgb(250 243 228 / 0.78);
+  --glass-border: rgb(112 81 26 / 0.3);
+  --glass-highlight: rgb(255 253 246 / 0.65);
+  --glow: rgb(176 132 50 / 0.2);
+  --glow-hover: rgb(150 108 34 / 0.45);
+  --shadow: rgb(60 42 14 / 0.16);
+  --vignette: rgb(70 50 20 / 0.22);
+  --grain: 0.22;
+
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 1rem;
+  --blur: 16px;
+  --blur-strong: 26px;
+  --control-height: 3rem;
+  --duration: 0.25s;
+}
+
+:root.dark,
+:root.dark[data-experience='ancient'] {
+  /* Ancient Cinematic — Dark (Obsidian & Antique Gold) */
+  --bg: #080706;
+  --bg-elevated: #120f0c;
+  --fg: var(--parchment-100);
+  --muted: var(--stone-400);
+  --accent: var(--gold-500);
+  --accent-secondary: var(--gold-300);
+  --on-accent: #100e0c;
+  --accent-soft: rgb(197 160 89 / 0.14);
+  --line: rgb(197 160 89 / 0.24);
+  --glass: rgb(26 22 17 / 0.56);
+  --glass-strong: rgb(16 13 10 / 0.78);
+  --glass-border: rgb(197 160 89 / 0.28);
+  --glass-highlight: rgb(245 225 180 / 0.08);
+  --glow: rgb(197 160 89 / 0.18);
+  --glow-hover: rgb(224 194 126 / 0.44);
+  --shadow: rgb(0 0 0 / 0.6);
+  --vignette: rgb(0 0 0 / 0.74);
+  --grain: 0.14;
+}
+
+:root[data-experience='futuristic'] {
+  /* Futuristic Tech — Light (Crisp Ice Slate & Electric Blue) */
+  --bg: #eef4fb;
+  --bg-elevated: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-secondary: #2563eb;
+  --on-accent: #f8fafc;
+  --accent-soft: rgb(2 132 199 / 0.11);
+  --line: rgb(2 132 199 / 0.24);
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-strong: rgb(248 250 252 / 0.84);
+  --glass-border: rgb(2 132 199 / 0.28);
+  --glass-highlight: rgb(255 255 255 / 0.75);
+  --glow: rgb(14 165 233 / 0.18);
+  --glow-hover: rgb(37 99 235 / 0.42);
+  --shadow: rgb(15 23 42 / 0.12);
+  --vignette: rgb(15 23 42 / 0.14);
+  --grain: 0.04;
+
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root.dark[data-experience='futuristic'] {
+  /* Futuristic Tech — Dark (Deep Navy, Electric Blue & Cyan) */
+  --bg: #040711;
+  --bg-elevated: #0a1328;
+  --fg: #eff6ff;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+  --accent-secondary: #3b82f6;
+  --on-accent: #04101f;
+  --accent-soft: rgb(34 211 238 / 0.13);
+  --line: rgb(56 189 248 / 0.25);
+  --glass: rgb(10 19 40 / 0.56);
+  --glass-strong: rgb(7 13 28 / 0.8);
+  --glass-border: rgb(56 189 248 / 0.3);
+  --glass-highlight: rgb(186 230 253 / 0.09);
+  --glow: rgb(34 211 238 / 0.18);
+  --glow-hover: rgb(59 130 246 / 0.48);
+  --shadow: rgb(2 6 23 / 0.72);
+  --vignette: rgb(2 6 23 / 0.78);
+  --grain: 0.04;
+}
+
+:root[data-experience='professional'] {
+  /* Professional — Light (Crisp Ivory & Slate) */
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #1e293b;
+  --accent-secondary: #475569;
+  --on-accent: #f8fafc;
+  --accent-soft: rgb(30 41 59 / 0.08);
+  --line: rgb(15 23 42 / 0.16);
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-strong: rgb(255 255 255 / 0.88);
+  --glass-border: rgb(15 23 42 / 0.16);
+  --glass-highlight: rgb(255 255 255 / 0.8);
+  --glow: rgb(100 116 139 / 0.14);
+  --glow-hover: rgb(51 65 85 / 0.3);
+  --shadow: rgb(15 23 42 / 0.1);
+  --vignette: rgb(15 23 42 / 0.08);
+  --grain: 0.02;
+
+  --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root.dark[data-experience='professional'] {
+  /* Professional — Dark (Executive Graphite & Platinum) */
+  --bg: #0b0f17;
+  --bg-elevated: #141b27;
+  --fg: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #e2e8f0;
+  --accent-secondary: #cbd5e1;
+  --on-accent: #0b0f17;
+  --accent-soft: rgb(226 232 240 / 0.1);
+  --line: rgb(226 232 240 / 0.18);
+  --glass: rgb(20 27 39 / 0.62);
+  --glass-strong: rgb(14 19 29 / 0.84);
+  --glass-border: rgb(226 232 240 / 0.22);
+  --glass-highlight: rgb(255 255 255 / 0.07);
+  --glow: rgb(226 232 240 / 0.12);
+  --glow-hover: rgb(248 250 252 / 0.32);
+  --shadow: rgb(0 0 0 / 0.6);
+  --vignette: rgb(0 0 0 / 0.68);
+  --grain: 0.04;
+}
