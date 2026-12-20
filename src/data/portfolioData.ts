@@ -20,6 +20,10 @@ export interface ProjectEntry {
   subtitle: string
   context?: string
   featured?: boolean
+  status?: 'completed' | 'upcoming'
+  sequence?: string
+  region?: string
+  mapPosition?: { x: number; y: number }
   description: string
   technologies: string[]
   features: string[]
@@ -150,6 +154,10 @@ export const PROJECTS_DATA: {
       subtitle: 'Mobile Business Marketplace',
       context: 'Academic Project',
       featured: true,
+      status: 'completed',
+      sequence: 'I',
+      region: 'Merchant Quarter',
+      mapPosition: { x: 24, y: 30 },
       description:
         'A mobile marketplace application connecting customers with local businesses to discover products and services, manage business profiles, and communicate directly.',
       technologies: ['React Native', 'Expo', 'TypeScript', 'Firebase'],
@@ -164,6 +172,10 @@ export const PROJECTS_DATA: {
       id: 'caregiver',
       name: 'CareGiver',
       subtitle: 'Healthcare Service Marketplace',
+      status: 'completed',
+      sequence: 'II',
+      region: 'Sanctuary Citadel',
+      mapPosition: { x: 56, y: 24 },
       description:
         'A full-stack healthcare marketplace application designed to connect patients with nurses, complete with administrative approval workflows and an AI-powered patient assistant.',
       technologies: [
@@ -187,6 +199,10 @@ export const PROJECTS_DATA: {
       id: 'foundit',
       name: 'Foundit',
       subtitle: 'Lost and Found System',
+      status: 'completed',
+      sequence: 'III',
+      region: 'Observatory Spire',
+      mapPosition: { x: 74, y: 54 },
       description:
         'A web-based Lost and Found platform for reporting, browsing, and searching lost and found items with AI-powered item matching.',
       technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
@@ -196,6 +212,42 @@ export const PROJECTS_DATA: {
         'User authentication, email OTP verification, and role-based access control.',
         'Frontend and backend service integration using Axios with Git and GitHub version control.',
       ],
+    },
+    {
+      id: 'future-1',
+      name: 'Uncharted Point',
+      subtitle: 'Future Project',
+      status: 'upcoming',
+      sequence: 'IV',
+      region: 'Northern Frontier',
+      mapPosition: { x: 32, y: 66 },
+      description: '',
+      technologies: [],
+      features: [],
+    },
+    {
+      id: 'future-2',
+      name: 'Uncharted Point',
+      subtitle: 'Future Project',
+      status: 'upcoming',
+      sequence: 'V',
+      region: 'Sunken Archive',
+      mapPosition: { x: 54, y: 78 },
+      description: '',
+      technologies: [],
+      features: [],
+    },
+    {
+      id: 'future-3',
+      name: 'Uncharted Point',
+      subtitle: 'Future Project',
+      status: 'upcoming',
+      sequence: 'VI',
+      region: 'Eastern Bastion',
+      mapPosition: { x: 82, y: 26 },
+      description: '',
+      technologies: [],
+      features: [],
     },
   ],
 }
@@ -253,8 +305,6 @@ export const EXPERIENCE_DATA = {
 
 export const CONTACT_DATA = {
   heading: 'Get in Touch',
-  intro:
-    'Open to Full-Stack Software Engineer Internship opportunities, academic collaborations, and software development discussions.',
 }
 
 export const SECTION_CARD_COUNTS: Record<SectionId, number> = {

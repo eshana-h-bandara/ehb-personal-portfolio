@@ -4,7 +4,7 @@ import { Button } from '../components/common/Button'
 import { SectionShell } from '../components/common/SectionShell'
 import { SocialButtons } from '../components/common/SocialButtons'
 import { MorphPanel } from '../components/transitions/MorphPanel'
-import { MorphWords } from '../components/transitions/MorphWords'
+import { MorphText } from '../components/transitions/MorphText'
 import { CONTACT_DATA } from '../data/portfolioData'
 import { PROFILE } from '../data/profile'
 
@@ -59,58 +59,53 @@ export function ContactPage() {
     <SectionShell
       id="contact"
       title={CONTACT_DATA.heading}
+      allowScroll
     >
       <p className="mx-auto mt-3 max-w-2xl text-sm text-muted sm:text-base">
-        <MorphWords text={CONTACT_DATA.intro} />
       </p>
 
-      <div className="mx-auto mt-5 grid max-w-4xl gap-4 text-left md:grid-cols-5">
-        {/* Direct contact details */}
-        <MorphPanel index={0} className="md:col-span-2">
-          <h2 className="font-display text-2xl font-bold text-fg">Direct Details</h2>
-          <p className="mt-1.5 text-xs text-muted">
-            Reach out directly via email, phone, or social profiles.
-          </p>
-
-          <div className="mt-5 space-y-3.5 text-sm">
+      <div className="mx-auto mt-5 max-w-3xl text-left">
+        {/* Contact & social strip */}
+        <MorphText
+          order={0}
+          className="mb-5 flex flex-col items-center gap-4 py-1"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-fg/90">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="flex items-center gap-3 text-fg/90 transition-colors hover:text-accent"
+              className="inline-flex items-center gap-2.5 transition-colors hover:text-accent"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-(--glass-border) bg-accent-soft text-accent">
                 <Mail aria-hidden className="size-4" />
               </span>
-              <span className="min-w-0 truncate">{PROFILE.email}</span>
+              <span>{PROFILE.email}</span>
             </a>
 
             <a
               href={`tel:${PROFILE.phone}`}
-              className="flex items-center gap-3 text-fg/90 transition-colors hover:text-accent"
+              className="inline-flex items-center gap-2.5 transition-colors hover:text-accent"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-(--glass-border) bg-accent-soft text-accent">
                 <Phone aria-hidden className="size-4" />
               </span>
               <span>{PROFILE.phone}</span>
             </a>
 
-            <div className="flex items-center gap-3 text-muted">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <span className="inline-flex items-center gap-2.5 text-muted">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-(--glass-border) bg-accent-soft text-accent">
                 <MapPin aria-hidden className="size-4" />
               </span>
               <span>{PROFILE.location}</span>
-            </div>
+            </span>
           </div>
 
-          <div className="mt-6 border-t border-(--line) pt-4">
-            <p className="mb-3 text-xs font-semibold tracking-wider text-accent uppercase">
-              Social Profiles
-            </p>
+          <div className="shrink-0">
             <SocialButtons />
           </div>
-        </MorphPanel>
+        </MorphText>
 
         {/* Validated mailto contact form */}
-        <MorphPanel index={1} className="md:col-span-3">
+        <MorphPanel index={0}>
           <h2 className="font-display text-2xl font-bold text-fg">Send a Message</h2>
           <p className="mt-1 text-xs text-muted">
             Validates your message and opens your default email app to send directly.

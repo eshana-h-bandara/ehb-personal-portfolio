@@ -1,7 +1,6 @@
 import { motion, useIsPresent } from 'framer-motion'
-import { ArrowRight, Download, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { Button, LinkButton } from '../components/common/Button'
-import { SocialButtons } from '../components/common/SocialButtons'
 import { MorphHeading } from '../components/transitions/MorphHeading'
 import { MorphText } from '../components/transitions/MorphText'
 import { MorphWords } from '../components/transitions/MorphWords'
@@ -26,7 +25,7 @@ export function HomePage() {
       aria-labelledby={isPresent ? 'home-title' : undefined}
       data-section-scroller
       data-active={isPresent}
-      className="no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-y-auto overscroll-contain px-6 pt-20 pb-24 sm:px-10 lg:overflow-hidden lg:px-16 lg:pt-20 lg:pb-8"
+      className="no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-y-auto overscroll-contain px-6 pt-20 pb-24 sm:px-10 lg:px-16 lg:pt-20 lg:pb-8"
     >
       <div className="m-auto flex w-full max-w-6xl flex-col justify-between gap-8 lg:gap-10">
         {/* Main 2-column hero: Left copy & CTAs, Right frameless portrait */}
@@ -66,43 +65,6 @@ export function HomePage() {
 
           {image && <SharedImage image={image} hideOnMobileAndTablet />}
         </div>
-
-        {/* Bottom contact & social strip (no dividing line) */}
-        <MorphText
-          order={3}
-          className="flex flex-col items-center justify-between gap-4 sm:flex-row"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted sm:justify-start">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-            >
-              <span className="flex size-7 items-center justify-center rounded-full border border-(--glass-border) bg-accent-soft text-accent">
-                <Mail aria-hidden className="size-3.5" />
-              </span>
-              <span>{PROFILE.email}</span>
-            </a>
-
-            <a
-              href={`tel:${PROFILE.phone}`}
-              className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-            >
-              <span className="flex size-7 items-center justify-center rounded-full border border-(--glass-border) bg-accent-soft text-accent">
-                <Phone aria-hidden className="size-3.5" />
-              </span>
-              <span>{PROFILE.phone}</span>
-            </a>
-
-            <span className="inline-flex items-center gap-2">
-              <span className="flex size-7 items-center justify-center rounded-full border border-(--glass-border) bg-accent-soft text-accent">
-                <MapPin aria-hidden className="size-3.5" />
-              </span>
-              <span>{PROFILE.location}</span>
-            </span>
-          </div>
-
-          <SocialButtons />
-        </MorphText>
       </div>
     </motion.section>
   )

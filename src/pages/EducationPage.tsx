@@ -9,6 +9,7 @@ export function EducationPage() {
     <SectionShell
       id="education"
       title={EDUCATION_DATA.heading}
+      allowScroll
     >
       <p className="mx-auto mt-4 max-w-2xl text-base text-muted sm:text-lg">
         <MorphWords text={EDUCATION_DATA.intro} />

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ancientAmbientAudio, readMusicPreference } from './audio/ancientAmbientAudio'
 import { AmbientBackground } from './components/common/AmbientBackground'
 import { LoadingScreen } from './components/loading/LoadingScreen'
@@ -47,6 +47,14 @@ function renderSectionPage(id: SectionId) {
 function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => void }) {
   const { sections, activeIndex, activeSection, direction } = useSectionNavigation()
   const reducedMotion = useReducedMotion()
+  const prevSectionRef = useRef(activeSection.id)
+
+  useEffect(() => {
+    if (prevSectionRef.current !== activeSection.id) {
+      prevSectionRef.current = activeSection.id
+      ancientAmbientAudio.playSwitchSound()
+    }
+  }, [activeSection.id])
 
   // Attach section gesture & keyboard listeners only while exploring the portfolio.
   useWheelNavigation()
@@ -82,7 +90,13 @@ function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => voi
 export function App() {
   const [stage, setStage] = useState<AppStage>('loading')
   const { experienceTheme } = useTheme()
-  const handleLoadingComplete = useCallback(() => setStage('selection'), [])
+  const handleLoadingComplete = useCallback(() => {
+    if (experienceTheme === 'ancient' && readMusicPreference()) {
+      ancientAmbientAudio.start()
+      window.dispatchEvent(new Event('ehb-music-state'))
+    }
+    setStage('portfolio')
+  }, [experienceTheme])
   const handleEnterPortfolio = useCallback(() => {
     if (experienceTheme === 'ancient' && readMusicPreference()) {
       ancientAmbientAudio.start()

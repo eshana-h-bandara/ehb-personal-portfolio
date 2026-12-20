@@ -18,6 +18,7 @@ export function SkillsPage() {
   return (
     <SectionShell
       id="skills"
+      allowScroll
       title={SKILLS_DATA.heading}
       media={image && <SharedImage image={image} hideOnMobileAndTablet />}
       mediaPosition="right"

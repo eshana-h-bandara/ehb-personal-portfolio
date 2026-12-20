@@ -7,6 +7,7 @@ class AncientAmbientEngine {
   private ctx: AudioContext | null = null
   private masterGain: GainNode | null = null
   private nodes: AudioNode[] = []
+  private melodyTimer: number | null = null
   private isPlaying = false
 
   start(): boolean {
@@ -29,43 +30,6 @@ class AncientAmbientEngine {
     master.gain.exponentialRampToValueAtTime(0.14, now + 2.0)
     master.connect(ctx.destination)
     this.masterGain = master
-
-    // Warm low-pass filter so the drone feels distant and cinematic
-    const droneFilter = ctx.createBiquadFilter()
-    droneFilter.type = 'lowpass'
-    droneFilter.frequency.setValueAtTime(420, now)
-    droneFilter.Q.setValueAtTime(0.7, now)
-    droneFilter.connect(master)
-
-    // Ancient modal fifths (D2, A2, F3) with subtle detune for organic warmth
-    const freqs = [73.42, 110.0, 146.83, 174.61]
-    const gains = [0.35, 0.25, 0.16, 0.08]
-
-    freqs.forEach((freq, idx) => {
-      const osc = ctx.createOscillator()
-      osc.type = idx === 0 ? 'triangle' : 'sine'
-      osc.frequency.setValueAtTime(freq, now)
-      osc.detune.setValueAtTime((idx - 1.5) * 4, now)
-
-      const g = ctx.createGain()
-      g.gain.setValueAtTime(gains[idx], now)
-
-      // Slow breathing LFO per voice
-      const lfo = ctx.createOscillator()
-      lfo.type = 'sine'
-      lfo.frequency.setValueAtTime(0.07 + idx * 0.023, now)
-      const lfoGain = ctx.createGain()
-      lfoGain.gain.setValueAtTime(gains[idx] * 0.32, now)
-      lfo.connect(lfoGain)
-      lfoGain.connect(g.gain)
-
-      osc.connect(g)
-      g.connect(droneFilter)
-
-      osc.start(now)
-      lfo.start(now)
-      this.nodes.push(osc, lfo, g, lfoGain)
-    })
 
     // Soft continuous desert/ancient wind noise using a seamless 4-second noise buffer
     const bufferSize = ctx.sampleRate * 4
@@ -90,29 +54,123 @@ class AncientAmbientEngine {
     noise.loop = true
 
     const windFilter = ctx.createBiquadFilter()
-    windFilter.type = 'bandpass'
-    windFilter.frequency.setValueAtTime(340, now)
-    windFilter.Q.setValueAtTime(1.4, now)
+    windFilter.type = 'lowpass'
+    windFilter.frequency.setValueAtTime(280, now)
+    windFilter.Q.setValueAtTime(0.5, now)
 
     const windLfo = ctx.createOscillator()
     windLfo.type = 'sine'
-    windLfo.frequency.setValueAtTime(0.09, now)
+    windLfo.frequency.setValueAtTime(0.03, now)
     const windLfoGain = ctx.createGain()
-    windLfoGain.gain.setValueAtTime(140, now)
+    windLfoGain.gain.setValueAtTime(90, now)
     windLfo.connect(windLfoGain)
     windLfoGain.connect(windFilter.frequency)
 
     const windGain = ctx.createGain()
-    windGain.gain.setValueAtTime(0.22, now)
+    windGain.gain.setValueAtTime(0.16, now)
+
+    // Slow swell LFO so wind rises and fades into calm instead of blowing constantly
+    const windSwellLfo = ctx.createOscillator()
+    windSwellLfo.type = 'sine'
+    windSwellLfo.frequency.setValueAtTime(0.035, now)
+    const windSwellGain = ctx.createGain()
+    windSwellGain.gain.setValueAtTime(0.15, now)
+    windSwellLfo.connect(windSwellGain)
+    windSwellGain.connect(windGain.gain)
 
     noise.connect(windFilter)
     windFilter.connect(windGain)
     windGain.connect(master)
 
+    // Second gentle airy wind layer with smooth lowpass sweep
+    const highWind = ctx.createBufferSource()
+    highWind.buffer = noiseBuffer
+    highWind.loop = true
+
+    const highWindFilter = ctx.createBiquadFilter()
+    highWindFilter.type = 'lowpass'
+    highWindFilter.frequency.setValueAtTime(460, now)
+    highWindFilter.Q.setValueAtTime(0.35, now)
+
+    const highWindLfo = ctx.createOscillator()
+    highWindLfo.type = 'sine'
+    highWindLfo.frequency.setValueAtTime(0.025, now)
+    const highWindLfoGain = ctx.createGain()
+    highWindLfoGain.gain.setValueAtTime(140, now)
+    highWindLfo.connect(highWindLfoGain)
+    highWindLfoGain.connect(highWindFilter.frequency)
+
+    const highWindGain = ctx.createGain()
+    highWindGain.gain.setValueAtTime(0.07, now)
+
+    const highWindSwellLfo = ctx.createOscillator()
+    highWindSwellLfo.type = 'sine'
+    highWindSwellLfo.frequency.setValueAtTime(0.028, now)
+    const highWindSwellGain = ctx.createGain()
+    highWindSwellGain.gain.setValueAtTime(0.07, now)
+    highWindSwellLfo.connect(highWindSwellGain)
+    highWindSwellGain.connect(highWindGain.gain)
+
+    highWind.connect(highWindFilter)
+    highWindFilter.connect(highWindGain)
+    highWindGain.connect(master)
+
     noise.start(now)
     windLfo.start(now)
+    windSwellLfo.start(now)
+    highWind.start(now)
+    highWindLfo.start(now)
+    highWindSwellLfo.start(now)
 
-    this.nodes.push(noise, windFilter, windLfo, windLfoGain, windGain, droneFilter)
+    // Gentle ancient modal melody (D Dorian: D4, F4, E4, A3, C4, D4, G4, E4)
+    const melodyNotes = [293.66, 349.23, 329.63, 220.0, 261.63, 293.66, 392.0, 329.63]
+    let step = 0
+    const playNote = () => {
+      if (!this.isPlaying || !this.ctx || !this.masterGain) return
+      const t = this.ctx.currentTime
+      const freq = melodyNotes[step % melodyNotes.length]
+      step += 1
+
+      const osc = this.ctx.createOscillator()
+      osc.type = 'triangle'
+      osc.frequency.setValueAtTime(freq, t)
+
+      const noteFilter = this.ctx.createBiquadFilter()
+      noteFilter.type = 'lowpass'
+      noteFilter.frequency.setValueAtTime(1100, t)
+
+      const noteGain = this.ctx.createGain()
+      noteGain.gain.setValueAtTime(0.0001, t)
+      noteGain.gain.exponentialRampToValueAtTime(0.11, t + 0.35)
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, t + 3.2)
+
+      osc.connect(noteFilter)
+      noteFilter.connect(noteGain)
+      noteGain.connect(this.masterGain)
+
+      osc.start(t)
+      osc.stop(t + 3.3)
+    }
+
+    playNote()
+    this.melodyTimer = window.setInterval(playNote, 3600)
+
+    this.nodes.push(
+      noise,
+      windFilter,
+      windLfo,
+      windLfoGain,
+      windSwellLfo,
+      windSwellGain,
+      windGain,
+      highWind,
+      highWindFilter,
+      highWindLfo,
+      highWindLfoGain,
+      highWindSwellLfo,
+      highWindSwellGain,
+      highWindGain,
+    )
     this.isPlaying = true
     window.dispatchEvent(new Event('ehb-music-state'))
     return true
@@ -120,6 +178,10 @@ class AncientAmbientEngine {
 
   stop(): void {
     if (!this.isPlaying || !this.ctx || !this.masterGain) return
+    if (this.melodyTimer !== null) {
+      window.clearInterval(this.melodyTimer)
+      this.melodyTimer = null
+    }
     const ctx = this.ctx
     const now = ctx.currentTime
     const master = this.masterGain
@@ -159,6 +221,104 @@ class AncientAmbientEngine {
 
   getPlaying(): boolean {
     return this.isPlaying
+  }
+
+  playSwitchSound(): void {
+    if (!this.isPlaying) return
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AudioCtx) return
+
+    if (!this.ctx) {
+      this.ctx = new AudioCtx()
+    }
+    if (this.ctx.state === 'suspended') {
+      return
+    }
+
+    const ctx = this.ctx
+    const now = ctx.currentTime
+
+    // 1. Subtle ancient stone/brass latch click
+    const clickOsc = ctx.createOscillator()
+    clickOsc.type = 'triangle'
+    clickOsc.frequency.setValueAtTime(190, now)
+    clickOsc.frequency.exponentialRampToValueAtTime(85, now + 0.06)
+
+    const clickGain = ctx.createGain()
+    clickGain.gain.setValueAtTime(0.0001, now)
+    clickGain.gain.exponentialRampToValueAtTime(0.07, now + 0.008)
+    clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075)
+
+    clickOsc.connect(clickGain)
+    clickGain.connect(ctx.destination)
+    clickOsc.start(now)
+    clickOsc.stop(now + 0.08)
+
+    // 2. Soft parchment / air slide whoosh
+    const bufferSize = Math.floor(ctx.sampleRate * 0.22)
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+    const data = noiseBuffer.getChannelData(0)
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1
+    }
+
+    const noise = ctx.createBufferSource()
+    noise.buffer = noiseBuffer
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.setValueAtTime(420, now)
+    filter.frequency.exponentialRampToValueAtTime(980, now + 0.16)
+    filter.Q.setValueAtTime(1.2, now)
+
+    const whooshGain = ctx.createGain()
+    whooshGain.gain.setValueAtTime(0.0001, now)
+    whooshGain.gain.exponentialRampToValueAtTime(0.04, now + 0.04)
+    whooshGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21)
+
+    noise.connect(filter)
+    filter.connect(whooshGain)
+    whooshGain.connect(ctx.destination)
+
+    noise.start(now)
+    noise.stop(now + 0.22)
+  }
+
+  playMapSelectSound(): void {
+    if (!this.isPlaying) return
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AudioCtx) return
+
+    if (!this.ctx) {
+      this.ctx = new AudioCtx()
+    }
+    if (this.ctx.state === 'suspended') {
+      return
+    }
+
+    const ctx = this.ctx
+    const now = ctx.currentTime
+
+    // Crisp pointing / pin-drop tick
+    const osc = ctx.createOscillator()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(1250, now)
+    osc.frequency.exponentialRampToValueAtTime(420, now + 0.045)
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.exponentialRampToValueAtTime(0.065, now + 0.005)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06)
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc.start(now)
+    osc.stop(now + 0.065)
   }
 }
 

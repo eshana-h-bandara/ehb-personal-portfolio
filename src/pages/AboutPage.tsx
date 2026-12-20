@@ -15,6 +15,7 @@ export function AboutPage() {
       title={ABOUT_DATA.heading}
       media={image && <SharedImage image={image} />}
       mediaPosition="left"
+      allowScroll
     >
       <p className="mx-auto mt-5 max-w-prose text-base leading-relaxed text-fg/95 sm:text-lg lg:mx-0">
         <MorphWords text={ABOUT_DATA.intro} />

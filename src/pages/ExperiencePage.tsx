@@ -1,17 +1,17 @@
-import { Briefcase, Mail, Phone, UserCheck } from 'lucide-react'
+import { Briefcase } from 'lucide-react'
 import { SectionShell } from '../components/common/SectionShell'
 import { MorphPanel } from '../components/transitions/MorphPanel'
-import { MorphText } from '../components/transitions/MorphText'
 import { MorphWords } from '../components/transitions/MorphWords'
 import { EXPERIENCE_DATA } from '../data/portfolioData'
 
 export function ExperiencePage() {
-  const { entries, reference } = EXPERIENCE_DATA
+  const { entries } = EXPERIENCE_DATA
 
   return (
     <SectionShell
       id="experience"
       title={EXPERIENCE_DATA.heading}
+      allowScroll
     >
       <p className="mx-auto mt-3 max-w-2xl text-sm text-muted sm:text-base">
         <MorphWords text={EXPERIENCE_DATA.intro} />
@@ -60,47 +60,6 @@ export function ExperiencePage() {
             </div>
           </MorphPanel>
         ))}
-
-        {/* Verified CV Reference */}
-        <MorphText order={4} className="pt-1">
-          <div className="glass rounded-2xl p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <UserCheck aria-hidden className="size-5" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-semibold tracking-widest text-accent uppercase">
-                    Reference
-                  </p>
-                  <h3 className="font-display text-lg font-bold text-fg">
-                    {reference.name}
-                  </h3>
-                  <p className="text-xs text-muted">
-                    {reference.role} · {reference.organization}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3 text-xs text-muted">
-                <a
-                  href={`mailto:${reference.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-accent"
-                >
-                  <Mail aria-hidden className="size-3.5 text-accent" />
-                  {reference.email}
-                </a>
-                <a
-                  href={`tel:${reference.phone}`}
-                  className="inline-flex items-center gap-1.5 hover:text-accent"
-                >
-                  <Phone aria-hidden className="size-3.5 text-accent" />
-                  {reference.phone}
-                </a>
-              </div>
-            </div>
-          </div>
-        </MorphText>
       </div>
     </SectionShell>
   )

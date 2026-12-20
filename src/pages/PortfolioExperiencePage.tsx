@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Lock } from 'lucide-react'
+import { useState } from 'react'
 import { AmbientBackground } from '../components/common/AmbientBackground'
 import { Button } from '../components/common/Button'
 import { ThemePreviewCard } from '../components/selection/ThemePreviewCard'
@@ -14,6 +15,16 @@ export interface PortfolioExperiencePageProps {
 export function PortfolioExperiencePage({ onEnter }: PortfolioExperiencePageProps) {
   const { experienceTheme, setExperienceTheme, themeConfig } = useTheme()
   const reducedMotion = useReducedMotion()
+  const [unavailableMessage, setUnavailableMessage] = useState<string | null>(null)
+
+  const handleSelectTheme = (themeId: typeof experienceTheme, themeName: string) => {
+    if (themeId !== 'ancient') {
+      setUnavailableMessage(`${themeName} is not implemented yet. Please use Ancient Cinematic.`)
+      return
+    }
+    setUnavailableMessage(null)
+    setExperienceTheme(themeId)
+  }
 
   return (
     <main className="backdrop relative flex h-dvh w-full flex-col overflow-y-auto px-4 py-8 sm:px-8 sm:py-10">
@@ -61,10 +72,22 @@ export function PortfolioExperiencePage({ onEnter }: PortfolioExperiencePageProp
               key={theme.id}
               theme={theme}
               selected={experienceTheme === theme.id}
-              onSelect={() => setExperienceTheme(theme.id)}
+              onSelect={() => handleSelectTheme(theme.id, theme.name)}
             />
           ))}
         </div>
+
+        {unavailableMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            role="status"
+            className="mx-auto mt-5 flex max-w-md items-center justify-center gap-2 rounded-xl border border-[#C5A059]/45 bg-[#1a140d]/90 px-4 py-2.5 text-center text-xs font-medium text-[#F5EEDF]"
+          >
+            <Lock aria-hidden className="size-3.5 shrink-0 text-[#C5A059]" />
+            <span>{unavailableMessage}</span>
+          </motion.div>
+        )}
 
         <div className="mt-7 flex flex-col items-center gap-2.5 text-center">
           <Button onClick={onEnter} className="px-8 py-3 text-base">
