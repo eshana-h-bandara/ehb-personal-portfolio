@@ -14,7 +14,9 @@ export const THEMES: Record<ExperienceThemeId, ThemeConfig> = {
 }
 
 /** Order matches the 3-monolith selector: Left = Ancient, Middle = Professional, Right = Futuristic. */
-export const THEME_LIST: ThemeConfig[] = [ANCIENT_THEME, PROFESSIONAL_THEME, FUTURISTIC_THEME]
+export const THEME_LIST: ThemeConfig[] = [ANCIENT_THEME, 
+  // PROFESSIONAL_THEME, FUTURISTIC_THEME
+]
 
 export function isExperienceThemeId(value: string | null): value is ExperienceThemeId {
   return value === 'ancient' || value === 'professional' || value === 'futuristic'

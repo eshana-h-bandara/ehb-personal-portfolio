@@ -23,8 +23,7 @@ const DARK_QUERY = '(prefers-color-scheme: dark)'
 function readSavedExperienceTheme(): { id: ExperienceThemeId; saved: boolean } {
   try {
     const raw = localStorage.getItem(THEME_STORAGE_KEY)
-    // Temporarily lock to 'ancient' while other modes are disabled.
-    if (isExperienceThemeId(raw) && raw === 'ancient') {
+    if (isExperienceThemeId(raw)) {
       return { id: raw, saved: true }
     }
   } catch {
@@ -77,21 +76,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setExperienceTheme = useCallback(
     (id: ExperienceThemeId) => {
-      // Temporarily block other modes.
-      const nextId: ExperienceThemeId = id === 'ancient' ? 'ancient' : DEFAULT_THEME_ID
       try {
-        localStorage.setItem(THEME_STORAGE_KEY, nextId)
+        localStorage.setItem(THEME_STORAGE_KEY, id)
       } catch {
         // Ignore storage errors
       }
-      runWithViewTransition(() => setExperienceState(nextId))
+      runWithViewTransition(() => setExperienceState(id))
     },
     [runWithViewTransition],
   )
 
   const toggleExperienceTheme = useCallback(() => {
-    setExperienceTheme('ancient')
-  }, [setExperienceTheme])
+    setExperienceTheme(experienceTheme === 'ancient' ? 'futuristic' : 'ancient')
+  }, [experienceTheme, setExperienceTheme])
 
   const setPreference = useCallback(
     (next: ThemePreference) => {
