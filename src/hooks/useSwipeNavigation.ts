@@ -3,8 +3,8 @@ import { SWIPE_THRESHOLD_PX } from '../data/motion'
 import { canScrollFrom, isWithin, TYPING_SELECTOR } from './scrollBoundary'
 import { useSectionNavigation } from './useSectionNavigation'
 
-/** A swipe that starts on a control belongs to that control. */
-const IGNORED = `a, button, label, form, ${TYPING_SELECTOR}`
+/** A swipe that starts on an input or form belongs to that control. */
+const IGNORED = `form, ${TYPING_SELECTOR}`
 
 interface TouchOrigin {
   x: number

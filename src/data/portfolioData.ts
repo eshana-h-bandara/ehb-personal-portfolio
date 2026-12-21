@@ -212,6 +212,7 @@ export const PROJECTS_DATA: {
         'User authentication, email OTP verification, and role-based access control.',
         'Frontend and backend service integration using Axios with Git and GitHub version control.',
       ],
+      liveUrl: 'https://foundit-lost-and-found.vercel.app/',
     },
     {
       id: 'future-1',

@@ -8,9 +8,9 @@ import type { Direction } from '../../types/portfolio'
  * the shared image to travel. (zIndex is animated purely to hold that time.)
  */
 const layer: Variants = {
-  enter: { zIndex: 1 },
-  center: { zIndex: 1 },
-  exit: { zIndex: 0, transition: { duration: 0.35 } },
+  enter: { opacity: 0, zIndex: 1 },
+  center: { opacity: 1, zIndex: 1, transition: { duration: 0.25 } },
+  exit: { opacity: 0, zIndex: 0, transition: { duration: 0.3 } },
 }
 
 function Layer({ children, direction }: { children: ReactNode; direction: Direction }) {
