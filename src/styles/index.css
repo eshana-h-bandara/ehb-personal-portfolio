@@ -172,9 +172,12 @@
   .grain {
     display: none;
   }
+  .ambient {
+    animation: none !important;
+  }
   .lightbeam {
-    filter: blur(20px);
-    opacity: 0.35;
+    filter: none;
+    opacity: 0.25;
   }
 }
 

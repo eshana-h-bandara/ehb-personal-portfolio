@@ -52,6 +52,7 @@ export function AmbientBackground() {
           <span className="lightbeam" />
           {/* Seamless wind-swept leaves and dust motes for Ancient Cinematic */}
           {!reducedMotion &&
+            !isMobile &&
             particles.map((p) => (
               <motion.div
                 key={p.id}

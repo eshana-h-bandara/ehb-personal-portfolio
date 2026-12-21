@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useIsPresent, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import type { Direction } from '../../types/portfolio'
 
 /*
@@ -39,6 +40,12 @@ export interface SectionTransitionProps {
 }
 
 export function SectionTransition({ transitionKey, direction, children }: SectionTransitionProps) {
+  const isMobile = useIsMobile()
+
+  if (isMobile) {
+    return <div className="absolute inset-0">{children}</div>
+  }
+
   return (
     <AnimatePresence custom={direction}>
       <Layer key={transitionKey} direction={direction}>

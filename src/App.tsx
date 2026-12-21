@@ -1,10 +1,11 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ancientAmbientAudio, readMusicPreference } from './audio/ancientAmbientAudio'
 import { AmbientBackground } from './components/common/AmbientBackground'
 import { LoadingScreen } from './components/loading/LoadingScreen'
 import { FloatingNav } from './components/navigation/FloatingNav'
 import { SectionTransition } from './components/transitions/SectionTransition'
+import { useIsMobile } from './hooks/useIsMobile'
 import { useKeyboardNavigation } from './hooks/useKeyboardNavigation'
 import { useSectionNavigation } from './hooks/useSectionNavigation'
 import { useSwipeNavigation } from './hooks/useSwipeNavigation'
@@ -90,6 +91,7 @@ function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => voi
 export function App() {
   const [stage, setStage] = useState<AppStage>('loading')
   const { experienceTheme } = useTheme()
+  const isMobile = useIsMobile()
   const handleLoadingComplete = useCallback(() => {
     if (experienceTheme === 'ancient' && readMusicPreference()) {
       ancientAmbientAudio.start()
@@ -111,17 +113,17 @@ export function App() {
   }, [])
 
   return (
-    <>
+    <MotionConfig reducedMotion={isMobile ? 'always' : 'user'}>
       {stage === 'loading' && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       <AnimatePresence mode="wait">
         {stage === 'selection' && (
           <motion.div
             key="selection-view"
-            initial={{ opacity: 0 }}
+            initial={isMobile ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            exit={isMobile ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: isMobile ? 0 : 0.35 }}
             className="h-full w-full"
           >
             <PortfolioExperiencePage onEnter={handleEnterPortfolio} />
@@ -130,6 +132,6 @@ export function App() {
 
         {stage === 'portfolio' && <PortfolioView onOpenThemeSelector={handleOpenThemeSelector} />}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   )
 }

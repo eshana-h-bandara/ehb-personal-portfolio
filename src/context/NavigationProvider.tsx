@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { TRANSITION_LOCK_MS } from '../data/motion'
 import { SECTIONS } from '../data/sections'
+import { useIsMobile } from '../hooks/useIsMobile'
 import type { Direction } from '../types/portfolio'
 import { NavigationContext } from './navigationContext'
 
@@ -16,6 +17,7 @@ function isValidIndex(index: number) {
 }
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
+  const isMobile = useIsMobile()
   const [{ index, previous, direction }, setPosition] = useState<Position>({
     index: 0,
     previous: null,
@@ -27,13 +29,16 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
 
   const pending = useRef<number | undefined>(undefined)
 
-  const show = useCallback((target: number) => {
-    const current = indexRef.current
-    if (target === current) return
-    indexRef.current = target
-    lockedUntil.current = performance.now() + TRANSITION_LOCK_MS
-    setPosition({ index: target, previous: current, direction: target > current ? 1 : -1 })
-  }, [])
+  const show = useCallback(
+    (target: number) => {
+      const current = indexRef.current
+      if (target === current) return
+      indexRef.current = target
+      lockedUntil.current = performance.now() + (isMobile ? 80 : TRANSITION_LOCK_MS)
+      setPosition({ index: target, previous: current, direction: target > current ? 1 : -1 })
+    },
+    [isMobile],
+  )
 
   // A click during a transition waits for it to finish. Only the latest one counts.
   const goTo = useCallback(
