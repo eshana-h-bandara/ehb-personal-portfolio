@@ -1,4 +1,4 @@
-export type ExperienceThemeId = 'ancient' | 'professional' | 'futuristic'
+export type ExperienceThemeId = 'ancient'
 
 export type ColorMode = 'light' | 'dark'
 

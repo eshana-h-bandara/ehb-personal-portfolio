@@ -87,8 +87,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   )
 
   const toggleExperienceTheme = useCallback(() => {
-    setExperienceTheme(experienceTheme === 'ancient' ? 'futuristic' : 'ancient')
-  }, [experienceTheme, setExperienceTheme])
+    setExperienceTheme('ancient')
+  }, [setExperienceTheme])
 
   const setPreference = useCallback(
     (next: ThemePreference) => {

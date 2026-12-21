@@ -33,20 +33,10 @@ const ANCIENT_WIND_PARTICLES: WindParticle[] = [
   { id: 12, kind: 'dust', top: '33%', size: 3.5, duration: 11, delay: -1, driftY: 32, rotateEnd: 0, opacity: 0.52 },
 ]
 
-const TECH_PARTICLES = [
-  { id: 1, left: '14%', top: '22%', size: 3, delay: 0, duration: 9 },
-  { id: 2, left: '34%', top: '68%', size: 2.5, delay: 1.5, duration: 11 },
-  { id: 3, left: '58%', top: '28%', size: 3.5, delay: 0.8, duration: 10 },
-  { id: 4, left: '78%', top: '62%', size: 2.5, delay: 2.2, duration: 12 },
-  { id: 5, left: '88%', top: '24%', size: 3, delay: 1.1, duration: 9.5 },
-  { id: 6, left: '22%', top: '82%', size: 2, delay: 3, duration: 13 },
-]
-
 /** Theme-aware ambient atmosphere that sits behind all sections. */
 export function AmbientBackground() {
   const { experienceTheme } = useTheme()
   const reducedMotion = useReducedMotion()
-  const isFuturistic = experienceTheme === 'futuristic'
   const isAncient = experienceTheme === 'ancient'
 
   return (
@@ -54,53 +44,7 @@ export function AmbientBackground() {
       <span className="ambient -top-[20vmax] -left-[14vmax]" />
       <span className="ambient -right-[16vmax] -bottom-[24vmax] [animation-delay:-13s]" />
 
-      {isFuturistic ? (
-        <>
-          <span className="tech-grid" />
-          <svg
-            className="absolute inset-0 h-full w-full opacity-[0.14]"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M0 140 H180 L230 190 H460"
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="1"
-            />
-            <circle cx="460" cy="190" r="3" fill="var(--accent)" />
-            <path
-              d="M100% 72% H78% L73% 65% H55%"
-              fill="none"
-              stroke="var(--accent-secondary)"
-              strokeWidth="1"
-            />
-          </svg>
-          {!reducedMotion &&
-            TECH_PARTICLES.map((p) => (
-              <motion.span
-                key={p.id}
-                className="absolute rounded-full bg-accent/45"
-                style={{
-                  left: p.left,
-                  top: p.top,
-                  width: p.size,
-                  height: p.size,
-                  boxShadow: '0 0 10px var(--glow-hover)',
-                }}
-                animate={{
-                  y: [0, -18, 0],
-                  opacity: [0.18, 0.58, 0.18],
-                }}
-                transition={{
-                  duration: p.duration,
-                  delay: p.delay,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              />
-            ))}
-        </>
-      ) : isAncient ? (
+      {isAncient ? (
         <>
           <span className="lightbeam" />
           {/* Seamless wind-swept leaves and dust motes for Ancient Cinematic */}

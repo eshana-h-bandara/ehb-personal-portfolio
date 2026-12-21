@@ -14,7 +14,7 @@ export function MusicToggle() {
     return () => window.removeEventListener('ehb-music-state', sync)
   }, [])
 
-  // Pause ancient music when switching to Futuristic Tech
+  // Pause ancient music if experience theme is not ancient
   useEffect(() => {
     if (experienceTheme !== 'ancient' && ancientAmbientAudio.getPlaying()) {
       ancientAmbientAudio.stop()

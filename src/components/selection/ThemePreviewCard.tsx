@@ -14,89 +14,10 @@ const MONOLITH_GLOW: Record<ExperienceThemeId, { stroke: string; glow: string; r
     glow: 'rgba(229, 185, 107, 0.72)',
     ring: 'rgba(229, 185, 107, 0.38)',
   },
-  professional: {
-    stroke: '#F5EFE2',
-    glow: 'rgba(245, 239, 226, 0.68)',
-    ring: 'rgba(245, 239, 226, 0.34)',
-  },
-  futuristic: {
-    stroke: '#67C8FF',
-    glow: 'rgba(56, 189, 248, 0.82)',
-    ring: 'rgba(56, 189, 248, 0.42)',
-  },
 }
 
-function MonolithEmblem({ id, stroke, glow }: { id: ExperienceThemeId; stroke: string; glow: string }) {
+function MonolithEmblem({ stroke, glow }: { id: ExperienceThemeId; stroke: string; glow: string }) {
   const filter = `drop-shadow(0 0 10px ${glow}) drop-shadow(0 0 22px ${glow})`
-
-  if (id === 'ancient') {
-    return (
-      <svg
-        viewBox="0 0 120 120"
-        fill="none"
-        aria-hidden
-        className="size-24 sm:size-28"
-        style={{ filter }}
-      >
-        {/* Main sail */}
-        <path
-          d="M62 18 L62 80 L28 80 Q44 50 62 18 Z"
-          stroke={stroke}
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        {/* Secondary foresail */}
-        <path
-          d="M62 24 C82 40 90 60 88 80 L62 80"
-          stroke={stroke}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {/* Hull */}
-        <path
-          d="M20 84 Q60 92 98 84 Q88 97 60 98 Q32 97 20 84 Z"
-          stroke={stroke}
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        {/* Water ripples */}
-        <path
-          d="M16 104 Q32 99 48 104 T80 104 T106 103"
-          stroke={stroke}
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity="0.8"
-        />
-      </svg>
-    )
-  }
-
-  if (id === 'professional') {
-    return (
-      <svg
-        viewBox="0 0 120 120"
-        fill="none"
-        aria-hidden
-        className="size-24 sm:size-28"
-        style={{ filter }}
-      >
-        {/* Calligraphic flourish 'f' */}
-        <path
-          d="M84 22 C73 16 62 24 58 46 L52 78 C48 98 38 108 26 101"
-          stroke={stroke}
-          strokeWidth="2.8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M42 58 L73 53"
-          stroke={stroke}
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </svg>
-    )
-  }
 
   return (
     <svg
@@ -106,17 +27,35 @@ function MonolithEmblem({ id, stroke, glow }: { id: ExperienceThemeId; stroke: s
       className="size-24 sm:size-28"
       style={{ filter }}
     >
-      {/* Outer glowing circle */}
-      <circle cx="60" cy="60" r="36" stroke={stroke} strokeWidth="2.8" />
-      {/* Inner vertical core line */}
-      <line
-        x1="60"
-        y1="38"
-        x2="60"
-        y2="82"
+      {/* Main sail */}
+      <path
+        d="M62 18 L62 80 L28 80 Q44 50 62 18 Z"
         stroke={stroke}
-        strokeWidth="3.2"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      {/* Secondary foresail */}
+      <path
+        d="M62 24 C82 40 90 60 88 80 L62 80"
+        stroke={stroke}
+        strokeWidth="2.2"
         strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Hull */}
+      <path
+        d="M20 84 Q60 92 98 84 Q88 97 60 98 Q32 97 20 84 Z"
+        stroke={stroke}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      {/* Water ripples */}
+      <path
+        d="M16 104 Q32 99 48 104 T80 104 T106 103"
+        stroke={stroke}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.8"
       />
     </svg>
   )
