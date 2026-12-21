@@ -9,6 +9,7 @@ import {
 } from '../../data/motion'
 import { headingOf } from '../../data/portfolioData'
 import { useCounterpart } from '../../hooks/useCounterpart'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 
 /** Splits text into words of letters. The n-th "e" of one heading pairs with the n-th of the next. */
@@ -36,6 +37,34 @@ export function MorphHeading({ id, text }: MorphHeadingProps) {
   const counterpart = useCounterpart()
   const { direction } = useSectionNavigation()
   const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
+
+  if (isMobile) {
+    const mobileVariants: Variants = {
+      enter: reducedMotion ? { opacity: 0 } : { opacity: 0, y: direction * 18 },
+      center: {
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: TEXT_ENTER_SECONDS,
+          delay: TEXT_ENTER_DELAY,
+          ease: TRANSITION_EASE,
+        },
+      },
+      exit: {
+        ...(reducedMotion ? { opacity: 0 } : { opacity: 0, y: direction * -14 }),
+        transition: { duration: TEXT_EXIT_SECONDS },
+      },
+    }
+
+    return (
+      <h1 id={id} className="font-display text-display font-bold">
+        <motion.span variants={mobileVariants} className="block">
+          {text}
+        </motion.span>
+      </h1>
+    )
+  }
 
   const otherKeys = new Set(
     counterpart ? toWords(headingOf(counterpart)).flat().map((letter) => letter.key) : [],

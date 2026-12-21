@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import { useTheme } from '../../hooks/useTheme'
 
 interface WindParticle {
@@ -37,7 +38,9 @@ const ANCIENT_WIND_PARTICLES: WindParticle[] = [
 export function AmbientBackground() {
   const { experienceTheme } = useTheme()
   const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
   const isAncient = experienceTheme === 'ancient'
+  const particles = isMobile ? ANCIENT_WIND_PARTICLES.slice(0, 4) : ANCIENT_WIND_PARTICLES
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -49,7 +52,7 @@ export function AmbientBackground() {
           <span className="lightbeam" />
           {/* Seamless wind-swept leaves and dust motes for Ancient Cinematic */}
           {!reducedMotion &&
-            ANCIENT_WIND_PARTICLES.map((p) => (
+            particles.map((p) => (
               <motion.div
                 key={p.id}
                 className="absolute left-0 will-change-transform"
@@ -75,7 +78,7 @@ export function AmbientBackground() {
                     height={p.size}
                     viewBox="0 0 24 24"
                     fill="var(--accent)"
-                    style={{ filter: 'drop-shadow(0 0 6px var(--glow))' }}
+                    style={isMobile ? undefined : { filter: 'drop-shadow(0 0 6px var(--glow))' }}
                   >
                     <path d="M19.5 4.5C13 4.5 7.5 8 5.2 14.2c-.6 1.6-.7 3.2-.5 4.8 1.6.2 3.2.1 4.8-.5C15.7 16.2 19.2 10.7 19.5 4.5Zm-11.2 11c2.5-3 5.6-5.5 8.9-7.1-2 2.8-4.5 5.4-7.4 7.5-.5-.1-1-.2-1.5-.4Z" />
                   </svg>

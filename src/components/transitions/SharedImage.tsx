@@ -3,6 +3,7 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { TRANSITION_EASE, TRANSITION_SECONDS } from '../../data/motion'
 import { SECTION_IMAGES, type SectionImage } from '../../data/sectionImages'
 import { useCounterpart } from '../../hooks/useCounterpart'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import { useTheme } from '../../hooks/useTheme'
 
 const travel = { duration: TRANSITION_SECONDS, ease: TRANSITION_EASE }
@@ -20,14 +21,24 @@ export interface SharedImageProps {
 export function SharedImage({ image, hideOnMobileAndTablet = false }: SharedImageProps) {
   const counterpart = useCounterpart()
   const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
   const { experienceTheme } = useTheme()
+
+  if (hideOnMobileAndTablet && isMobile) {
+    return null
+  }
+
   const morphs = counterpart !== null && counterpart.id in SECTION_IMAGES
 
-  const hidden = reducedMotion
-    ? { opacity: 0 }
-    : { opacity: 0, scale: 0.9, filter: 'blur(16px) sepia(0.8)' }
+  const hidden =
+    reducedMotion || isMobile
+      ? { opacity: 0 }
+      : { opacity: 0, scale: 0.9, filter: 'blur(16px) sepia(0.8)' }
 
-  const shown = { opacity: 1, scale: 1, filter: 'blur(0px) sepia(0)' }
+  const shown =
+    reducedMotion || isMobile
+      ? { opacity: 1 }
+      : { opacity: 1, scale: 1, filter: 'blur(0px) sepia(0)' }
 
   const variants: Variants = {
     enter: morphs ? shown : hidden,
@@ -58,6 +69,7 @@ export function SharedImage({ image, hideOnMobileAndTablet = false }: SharedImag
         transition={{ layout: travel, opacity: travel }}
         src={image.src}
         alt={image.alt}
+        decoding="async"
         draggable={false}
         className={`block h-full w-full object-contain transition-[filter] duration-500 ${
           experienceTheme === 'ancient'

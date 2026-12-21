@@ -7,6 +7,7 @@ import {
   TEXT_STAGGER,
   TRANSITION_EASE,
 } from '../../data/motion'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 
 export interface MorphTextProps {
@@ -20,25 +21,28 @@ export interface MorphTextProps {
 export function MorphText({ order, className, children }: MorphTextProps) {
   const { direction } = useSectionNavigation()
   const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
+  const light = reducedMotion || isMobile
 
   const away = (y: number) =>
     reducedMotion
       ? { opacity: 0 }
-      : { opacity: 0, y, filter: 'blur(10px)', letterSpacing: '0.12em' }
+      : isMobile
+        ? { opacity: 0, y }
+        : { opacity: 0, y, filter: 'blur(10px)', letterSpacing: '0.12em' }
 
   const variants: Variants = {
     enter: away(direction * 22),
     center: {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
-      letterSpacing: '0em',
+      ...(light ? {} : { filter: 'blur(0px)', letterSpacing: '0em' }),
       transition: {
         duration: TEXT_ENTER_SECONDS,
         delay: TEXT_ENTER_DELAY + order * TEXT_STAGGER,
         ease: TRANSITION_EASE,
       },
-      transitionEnd: { filter: 'none' },
+      ...(light ? {} : { transitionEnd: { filter: 'none' } }),
     },
     exit: { ...away(direction * -18), transition: { duration: TEXT_EXIT_SECONDS } },
   }
