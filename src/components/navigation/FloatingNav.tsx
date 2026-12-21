@@ -1,3 +1,4 @@
+import { LayoutGroup } from 'framer-motion'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { GlassPanel } from '../common/GlassPanel'
 import { MusicToggle } from '../common/MusicToggle'
@@ -39,7 +40,7 @@ export function FloatingNav({ onOpenThemeSelector }: FloatingNavProps) {
           </button>
 
           <nav aria-label="Sections" className="hidden items-center lg:flex">
-            {renderItems('label')}
+            <LayoutGroup id="nav-label">{renderItems('label')}</LayoutGroup>
           </nav>
 
           {/* Names the current section where the dock shows icons only. */}
@@ -58,7 +59,9 @@ export function FloatingNav({ onOpenThemeSelector }: FloatingNavProps) {
         aria-label="Sections"
         className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-md lg:hidden"
       >
-        <GlassPanel className="glass-strong flex rounded-full! p-1.5">{renderItems('icon')}</GlassPanel>
+        <GlassPanel className="glass-strong flex rounded-full! p-1.5">
+          <LayoutGroup id="nav-icon">{renderItems('icon')}</LayoutGroup>
+        </GlassPanel>
       </nav>
     </>
   )

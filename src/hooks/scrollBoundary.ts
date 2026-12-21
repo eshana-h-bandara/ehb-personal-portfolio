@@ -16,6 +16,8 @@ export function isWithin(target: EventTarget | null, selector: string): boolean 
 /** True when the element still has hidden content in that direction. */
 export function canScroll(element: Element | null, direction: Direction): boolean {
   if (!element) return false
+  const { overflowY } = getComputedStyle(element)
+  if (overflowY !== 'auto' && overflowY !== 'scroll') return false
   // The 1px allowance covers fractional positions on zoomed or high-density screens.
   return direction === 1
     ? element.scrollTop + element.clientHeight < element.scrollHeight - 1

@@ -32,7 +32,7 @@ export const SECTION_IMAGES: Partial<Record<SectionId, SectionImage>> = {
   skills: {
     src: skillsImage,
     alt: 'Eshana H Bandara portrait',
-    frame: 'h-72 w-48 sm:h-88 sm:w-60 lg:h-[40rem] lg:w-[20rem]',
+    frame: 'h-72 w-48 sm:h-88 sm:w-60 lg:h-[40rem] lg:w-[21.5rem]',
     focus: 0.18,
   },
 }

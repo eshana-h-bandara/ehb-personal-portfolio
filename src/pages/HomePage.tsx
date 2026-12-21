@@ -25,7 +25,7 @@ export function HomePage() {
       aria-labelledby={isPresent ? 'home-title' : undefined}
       data-section-scroller
       data-active={isPresent}
-      className="no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-y-auto overscroll-contain px-6 pt-24 pb-24 sm:px-10 sm:pt-28 lg:px-16 lg:pt-28 lg:pb-8"
+      className="no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-hidden overscroll-contain px-6 pt-24 pb-24 sm:px-10 sm:pt-28 lg:px-16 lg:pt-28 lg:pb-8"
     >
       <div className="m-auto flex w-full max-w-6xl flex-col justify-between gap-8 lg:gap-10">
         {/* Main 2-column hero: Left copy & CTAs, Right frameless portrait */}
