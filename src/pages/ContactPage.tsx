@@ -81,6 +81,13 @@ export function ContactPage() {
               <span>{PROFILE.email}</span>
             </a>
 
+            <span className="inline-flex items-center gap-2.5 text-muted">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-(--glass-border) bg-accent-soft text-accent">
+                <MapPin aria-hidden className="size-4" />
+              </span>
+              <span>{PROFILE.location}</span>
+            </span>
+
             <a
               href={`tel:${PROFILE.phone}`}
               className="inline-flex items-center gap-2.5 transition-colors hover:text-accent"
@@ -91,12 +98,7 @@ export function ContactPage() {
               <span>{PROFILE.phone}</span>
             </a>
 
-            <span className="inline-flex items-center gap-2.5 text-muted">
-              <span className="flex size-9 items-center justify-center rounded-xl border border-(--glass-border) bg-accent-soft text-accent">
-                <MapPin aria-hidden className="size-4" />
-              </span>
-              <span>{PROFILE.location}</span>
-            </span>
+            
           </div>
 
           <div className="shrink-0">

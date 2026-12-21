@@ -42,55 +42,59 @@ export function ProjectDossierCard({ project, compact = false }: ProjectDossierC
           className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-accent/10 to-transparent"
         />
 
-        {/* Header: Sequence Crest & Status Badges */}
-        <div className="relative z-10 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-lg border border-accent/50 bg-accent-soft text-accent shadow-inner">
-              {isUpcoming ? (
-                <Lock aria-hidden className="size-4.5" />
-              ) : (
-                <FolderKanban aria-hidden className="size-4.5" />
-              )}
+        {/* Newspaper Masthead Header */}
+        <div className="relative z-10">
+          <div className="flex items-center justify-between border-y-2 border-accent/45 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">
+            <span>The Archive Chronicle</span>
+            <span>
+              {project.sequence ? `Vol. ${project.sequence}` : 'Special Edition'}
             </span>
-            <div>
-              <span className="block text-[10px] font-semibold tracking-[0.22em] text-accent uppercase">
-                {project.sequence
-                  ? `Memory Sequence ${project.sequence}`
-                  : 'Memory Sequence'}
-              </span>
-              <span className="text-xs text-muted">
-                {project.region ?? 'Unknown Region'}
-              </span>
-            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-1.5">
-            {project.featured && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-accent/60 bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-on-accent">
-                <Star aria-hidden className="size-3" />
-                Featured
-              </span>
-            )}
-            {project.context && (
-              <span className="rounded-full border border-accent/30 bg-accent-soft px-2.5 py-0.5 text-[11px] font-medium text-muted">
-                {project.context}
-              </span>
-            )}
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              {isUpcoming ? (
+                <Lock aria-hidden className="size-3 text-accent" />
+              ) : (
+                <FolderKanban aria-hidden className="size-3 text-accent" />
+              )}
+              {project.region ?? 'Unknown Region'}
+            </span>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {project.featured && (
+                <span className="inline-flex items-center gap-1 rounded border border-accent/60 bg-accent px-2 py-0.5 text-[10px] font-semibold tracking-wider text-on-accent uppercase">
+                  <Star aria-hidden className="size-2.5" />
+                  Front Page
+                </span>
+              )}
+              {project.context && (
+                <span className="rounded border border-accent/30 bg-accent-soft px-2 py-0.5 text-[10px] font-medium tracking-wider text-muted uppercase">
+                  {project.context}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Title & Subtitle */}
-        <div className={`relative z-10 border-b border-accent/20 ${compact ? 'mt-3 pb-2.5' : 'mt-5 pb-4'}`}>
-          <h2 className={`font-display font-bold tracking-wide text-fg ${compact ? 'text-2xl' : 'text-3xl'}`}>
+        {/* Broadsheet Headline & Subhead */}
+        <div className={`relative z-10 border-b border-accent/30 ${compact ? 'mt-3 pb-2.5' : 'mt-4 pb-3.5'}`}>
+          <h2 className={`font-display font-bold tracking-tight text-fg ${compact ? 'text-2xl' : 'text-3xl sm:text-4xl'}`}>
             {project.name}
           </h2>
-          <p className="mt-0.5 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
-            {project.subtitle}
+          <p className="mt-1 font-display text-sm font-semibold italic tracking-wide text-accent">
+            — {project.subtitle} —
           </p>
         </div>
 
-        {/* Description */}
-        <p className={`relative z-10 leading-relaxed text-muted ${compact ? 'mt-2.5 text-xs' : 'mt-4 text-sm'}`}>
+        {/* Editorial Lead with Drop-Cap */}
+        <p
+          className={`relative z-10 leading-relaxed text-muted ${
+            compact
+              ? 'mt-2.5 text-xs'
+              : 'mt-3.5 text-sm first-letter:float-left first-letter:mr-2.5 first-letter:font-display first-letter:text-4xl first-letter:font-bold first-letter:leading-none first-letter:text-accent'
+          }`}
+        >
           {project.description}
         </p>
 
