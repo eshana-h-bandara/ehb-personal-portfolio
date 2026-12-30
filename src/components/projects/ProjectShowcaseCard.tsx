@@ -271,7 +271,7 @@ export function ProjectShowcaseCard({ project }: ProjectShowcaseCardProps) {
         {/* Lower Details: Problem, Solution & Key Features */}
         <div className="relative z-10 mt-6 space-y-4 border-t border-accent/25 pt-5">
           <div className="grid gap-3.5 md:grid-cols-2">
-            <div className="rounded-xl border border-accent/25 bg-bg/55 p-4">
+            <div className="rounded-xl border border-accent/25 bg-(--glass) p-4">
               <h3 className="flex items-center gap-2 font-display text-sm font-bold tracking-wider text-accent uppercase">
                 <AlertCircle className="size-4 shrink-0" aria-hidden />
                 Problem

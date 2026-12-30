@@ -19,6 +19,7 @@ import {
 } from 'react'
 import { playWheelSelectSound } from '../../audio/ancientAmbientAudio'
 import { SKILLS_DATA } from '../../data/portfolioData'
+import { useTheme } from '../../hooks/useTheme'
 import { SkillLogoIcon } from './SkillLogoIcon'
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -59,6 +60,37 @@ const SKILL_COLORS: Record<string, string> = {
   'JWT Authentication': '#fbbf24',
   'Role-Based Access Control (RBAC)': '#60a5fa',
   'Database Architecture': '#2dd4bf',
+}
+
+const SKILL_COLORS_LIGHT: Record<string, string> = {
+  Java: '#c2410c',
+  JavaScript: '#b45309',
+  TypeScript: '#1d4ed8',
+  Python: '#1e40af',
+  SQL: '#0369a1',
+  React: '#0284c7',
+  'React Native': '#0369a1',
+  Expo: '#5b21b6',
+  HTML5: '#c2410c',
+  CSS3: '#1d4ed8',
+  'Tailwind CSS': '#0e7490',
+  'Spring Boot': '#15803d',
+  'Spring Security': '#166534',
+  'Node.js': '#15803d',
+  'Express.js': '#1e293b',
+  'REST APIs': '#b45309',
+  MySQL: '#0e7490',
+  MongoDB: '#15803d',
+  'Firebase Firestore': '#b45309',
+  GitHub: '#1e293b',
+  'IntelliJ IDEA': '#be123c',
+  'VS Code': '#0369a1',
+  Postman: '#c2410c',
+  'Object-Oriented Programming (OOP)': '#6d28d9',
+  'CRUD Operations': '#047857',
+  'JWT Authentication': '#b45309',
+  'Role-Based Access Control (RBAC)': '#1d4ed8',
+  'Database Architecture': '#0f766e',
 }
 
 interface WheelNode {
@@ -292,6 +324,9 @@ function RadialWheel({
 }
 
 export function AncientSkillWheels() {
+  const { theme } = useTheme()
+  const isLight = theme === 'light'
+  const colorMap = isLight ? SKILL_COLORS_LIGHT : SKILL_COLORS
   const reducedMotion = useReducedMotion()
   const [categoryIndex, setCategoryIndex] = useState(0)
   const [skillIndex, setSkillIndex] = useState(0)
@@ -341,14 +376,14 @@ export function AncientSkillWheels() {
       nextWaves.push({
         key: `${activeCategory.category}-${skill}`,
         d: buildWavePath(startX, startY, targetX, targetY, idx),
-        color: SKILL_COLORS[skill] ?? 'var(--accent)',
+        color: colorMap[skill] ?? 'var(--accent)',
         active: idx === safeSkillIndex,
       })
     })
 
     setStageSize({ width: stageRect.width, height: stageRect.height })
     setWaves(nextWaves)
-  }, [activeCategory.category, safeSkillIndex, skills])
+  }, [activeCategory.category, colorMap, safeSkillIndex, skills])
 
   useLayoutEffect(() => {
     const rafId = window.requestAnimationFrame(measureConnections)
@@ -397,12 +432,12 @@ export function AncientSkillWheels() {
                 strokeLinecap="round"
                 initial={
                   reducedMotion
-                    ? { pathLength: 1, opacity: wave.active ? 0.85 : 0.4 }
+                    ? { pathLength: 1, opacity: wave.active ? 0.92 : isLight ? 0.56 : 0.4 }
                     : { pathLength: 0, opacity: 0 }
                 }
                 animate={{
                   pathLength: 1,
-                  opacity: wave.active ? 0.82 : 0.36,
+                  opacity: wave.active ? 0.9 : isLight ? 0.56 : 0.36,
                 }}
                 transition={{
                   pathLength: {
@@ -469,7 +504,7 @@ export function AncientSkillWheels() {
 
         <div className="grid w-full max-w-xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
           {skills.map((skill, idx) => {
-            const color = SKILL_COLORS[skill] ?? '#c5a059'
+            const color = colorMap[skill] ?? (isLight ? '#6b4b12' : '#c5a059')
             const active = idx === safeSkillIndex
 
             return (
@@ -502,13 +537,15 @@ export function AncientSkillWheels() {
                   className="relative flex size-18 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 sm:size-20"
                   style={{
                     color,
-                    borderColor: active ? color : `color-mix(in srgb, ${color} 45%, transparent)`,
+                    borderColor: active
+                      ? color
+                      : `color-mix(in srgb, ${color} ${isLight ? '65%' : '45%'}, transparent)`,
                     background: active
-                      ? `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${color} 28%, transparent), color-mix(in srgb, var(--bg) 92%, transparent)), var(--bg-elevated)`
-                      : `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${color} 16%, transparent), color-mix(in srgb, var(--bg) 96%, transparent)), var(--bg-elevated)`,
+                      ? `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${color} ${isLight ? '20%' : '28%'}, transparent), color-mix(in srgb, var(--bg-elevated) 92%, transparent)), var(--bg-elevated)`
+                      : `radial-gradient(circle at 35% 30%, color-mix(in srgb, ${color} ${isLight ? '12%' : '16%'}, transparent), color-mix(in srgb, var(--bg-elevated) 96%, transparent)), var(--bg-elevated)`,
                     boxShadow: active
-                      ? `0 0 26px color-mix(in srgb, ${color} 55%, transparent), inset 0 0 12px color-mix(in srgb, ${color} 24%, transparent)`
-                      : `0 10px 24px var(--shadow), 0 0 12px color-mix(in srgb, ${color} 18%, transparent)`,
+                      ? `0 0 24px color-mix(in srgb, ${color} ${isLight ? '42%' : '55%'}, transparent), inset 0 0 12px color-mix(in srgb, ${color} 20%, transparent)`
+                      : `0 10px 24px var(--shadow), 0 0 12px color-mix(in srgb, ${color} ${isLight ? '18%' : '18%'}, transparent)`,
                   }}
                 >
                   <SkillLogoIcon skill={skill} className="size-8 sm:size-9" />

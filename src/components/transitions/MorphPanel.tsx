@@ -1,10 +1,7 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
-import {
-  TEXT_ENTER_DELAY,
-  TEXT_STAGGER,
-  TRANSITION_EASE,
-} from '../../data/motion'
+import { TRANSITION_EASE } from '../../data/motion'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 export interface MorphPanelProps {
   /** Panels with the same index in two sections reshape into each other. */
@@ -15,19 +12,21 @@ export interface MorphPanelProps {
 
 export function MorphPanel({ index, className = '', children }: MorphPanelProps) {
   const reducedMotion = useReducedMotion()
+  const isMobile = useIsMobile()
+  const staticReveal = Boolean(reducedMotion || isMobile)
 
-  const hidden = reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.97 }
+  const hidden = staticReveal ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 18, scale: 0.97 }
   const shown = { opacity: 1, y: 0, scale: 1 }
 
   const variants: Variants = {
     enter: hidden,
     center: {
       ...shown,
-      transition: reducedMotion
+      transition: staticReveal
         ? { duration: 0 }
         : {
-            duration: 0.4,
-            delay: Math.min(0.28, TEXT_ENTER_DELAY * 0.5 + index * TEXT_STAGGER),
+            duration: 0.32,
+            delay: Math.min(0.16, 0.04 + index * 0.04),
             ease: TRANSITION_EASE,
           },
     },

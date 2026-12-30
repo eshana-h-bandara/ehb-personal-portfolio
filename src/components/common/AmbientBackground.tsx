@@ -266,7 +266,7 @@ export function AmbientBackground() {
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(ellipse 85% 65% at 50% 45%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, color-mix(in srgb, var(--bg) 82%, black) 68%, var(--bg) 100%)',
+                  'radial-gradient(ellipse 85% 65% at 50% 45%, color-mix(in srgb, var(--accent-secondary) 12%, var(--bg-elevated)) 0%, var(--bg) 68%, var(--bg) 100%)',
               }}
             />
 

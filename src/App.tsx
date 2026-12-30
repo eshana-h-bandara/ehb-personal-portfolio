@@ -3,6 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import aboutImage from './assets/about.webp'
 import { ancientAmbientAudio, readMusicPreference } from './audio/ancientAmbientAudio'
 import { AmbientBackground } from './components/common/AmbientBackground'
+import { LoadingScreen } from './components/loading/LoadingScreen'
 import { FloatingNav } from './components/navigation/FloatingNav'
 import { useIsMobile } from './hooks/useIsMobile'
 import { useSectionNavigation } from './hooks/useSectionNavigation'
@@ -29,8 +30,19 @@ function preloadImageInBackground(src: string) {
   img.src = src
 }
 
-function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => void }) {
+function PortfolioView({
+  onOpenThemeSelector,
+  formedByLoader,
+  loaderActive,
+  revealOtherElements,
+}: {
+  onOpenThemeSelector: () => void
+  formedByLoader: boolean
+  loaderActive: boolean
+  revealOtherElements: boolean
+}) {
   const { sections, activeIndex, activeSection } = useSectionNavigation()
+  const reducedMotion = useReducedMotion()
   const prevSectionRef = useRef(activeSection.id)
 
   useEffect(() => {
@@ -56,15 +68,31 @@ function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => voi
 
   return (
     <div className="relative min-h-dvh w-full">
-      {/* Fixed 3D Ancient Horizon background on Home; smoothly blurs into dust across other sections */}
-      <div aria-hidden className="backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden overflow-clip">
+      {/* Fixed 3D Ancient Horizon background fades in behind the solid hero name once formed */}
+      <motion.div
+        aria-hidden
+        initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: revealOtherElements ? 1 : 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden overflow-clip"
+      >
         <AmbientBackground />
-      </div>
+      </motion.div>
 
-      <FloatingNav onOpenThemeSelector={onOpenThemeSelector} />
+      <motion.div
+        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+        animate={{ opacity: revealOtherElements ? 1 : 0, y: revealOtherElements ? 0 : -12 }}
+        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <FloatingNav onOpenThemeSelector={onOpenThemeSelector} />
+      </motion.div>
 
       <main className="relative z-10 w-full pb-24 lg:pb-12">
-        <HomePage />
+        <HomePage
+          formedByLoader={formedByLoader}
+          loaderActive={loaderActive}
+          revealOtherElements={revealOtherElements}
+        />
         <AboutPage />
         <SkillsPage />
         <EducationPage />
@@ -83,22 +111,34 @@ function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => voi
 
 export function App() {
   const [stage, setStage] = useState<AppStage>('portfolio')
+  const [loaderActive, setLoaderActive] = useState(true)
+  const [revealOtherElements, setRevealOtherElements] = useState(false)
+  const [formedByLoader, setFormedByLoader] = useState(false)
   const { experienceTheme } = useTheme()
   const isMobile = useIsMobile()
   const reducedMotion = useReducedMotion()
 
-  useEffect(() => {
+  const handleNameFormed = useCallback(() => {
     if (experienceTheme === 'ancient' && readMusicPreference()) {
       ancientAmbientAudio.start()
       window.dispatchEvent(new Event('ehb-music-state'))
     }
+    setFormedByLoader(true)
+    setRevealOtherElements(true)
   }, [experienceTheme])
+
+  const handleLoaderComplete = useCallback(() => {
+    setLoaderActive(false)
+  }, [])
 
   const handleEnterPortfolio = useCallback(() => {
     if (experienceTheme === 'ancient' && readMusicPreference()) {
       ancientAmbientAudio.start()
       window.dispatchEvent(new Event('ehb-music-state'))
     }
+    setFormedByLoader(false)
+    setLoaderActive(false)
+    setRevealOtherElements(true)
     setStage('portfolio')
   }, [experienceTheme])
 
@@ -110,6 +150,15 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion={isMobile ? 'always' : 'user'}>
+      {stage === 'portfolio' && loaderActive && (
+        <MotionConfig reducedMotion="user">
+          <LoadingScreen
+            onNameFormed={handleNameFormed}
+            onComplete={handleLoaderComplete}
+          />
+        </MotionConfig>
+      )}
+
       <AnimatePresence mode="wait" initial={false}>
         {stage === 'selection' && (
           <motion.div
@@ -126,7 +175,14 @@ export function App() {
           </motion.div>
         )}
 
-        {stage === 'portfolio' && <PortfolioView onOpenThemeSelector={handleOpenThemeSelector} />}
+        {stage === 'portfolio' && (
+          <PortfolioView
+            onOpenThemeSelector={handleOpenThemeSelector}
+            formedByLoader={formedByLoader}
+            loaderActive={loaderActive}
+            revealOtherElements={revealOtherElements}
+          />
+        )}
       </AnimatePresence>
     </MotionConfig>
   )

@@ -19,7 +19,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 }
 
 const buttonClass = (variant: ButtonVariant, className: string) =>
-  `inline-flex min-h-(--control-height) cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`
+  `inline-flex min-h-(--control-height) cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-65 ${VARIANTS[variant]} ${className}`
 
 function useLift(disabled?: boolean) {
   const still = useReducedMotion() || disabled

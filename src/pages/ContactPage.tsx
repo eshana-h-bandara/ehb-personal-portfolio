@@ -53,7 +53,7 @@ export function ContactPage() {
   }
 
   const inputClass =
-    'mt-1.5 w-full rounded-xl border border-(--glass-border) bg-bg/60 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none'
+    'mt-1.5 w-full rounded-xl border border-(--glass-border) bg-(--glass) px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/65 focus:border-accent focus:outline-none'
 
   return (
     <SectionShell

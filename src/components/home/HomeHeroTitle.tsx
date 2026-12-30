@@ -65,6 +65,10 @@ export interface HomeHeroTitleProps {
   id?: string
   firstLine: string
   secondLine: string
+  /** Skips the scatter-in entrance when LoadingScreen already formed the name in place. */
+  skipEntrance?: boolean
+  /** Keeps HomePage's underlying title hidden while LoadingScreen holds the solid name on top, then swaps in one frame. */
+  hiddenWhileLoading?: boolean
 }
 
 /**
@@ -72,7 +76,13 @@ export interface HomeHeroTitleProps {
  * Letters materialize from swirling golden dust, rest inside a continuous wind-dust
  * stream, and render "Bandara" with sculpted 3D extrusion on the second line.
  */
-export function HomeHeroTitle({ id, firstLine, secondLine }: HomeHeroTitleProps) {
+export function HomeHeroTitle({
+  id,
+  firstLine,
+  secondLine,
+  skipEntrance = false,
+  hiddenWhileLoading = false,
+}: HomeHeroTitleProps) {
   const reducedMotion = useReducedMotion()
   const isMobile = useIsMobile()
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -86,7 +96,7 @@ export function HomeHeroTitle({ id, firstLine, secondLine }: HomeHeroTitleProps)
   const { line1Words, line2Words } = words
 
   const letterVariants = (spec: LetterSpec): Variants => {
-    if (reducedMotion || isMobile) {
+    if (reducedMotion || isMobile || skipEntrance) {
       return {
         enter: { opacity: 1, x: 0, y: 0, scale: 1 },
         center: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: 0 } },
@@ -131,9 +141,9 @@ export function HomeHeroTitle({ id, firstLine, secondLine }: HomeHeroTitleProps)
               <span
                 className={`${
                   is3DSurname ? 'hero-3d-surname' : 'hero-3d-forename'
-                } ${!reducedMotion && isInView ? 'hero-letter-wave' : ''}`}
+                } ${!reducedMotion && isInView && !hiddenWhileLoading ? 'hero-letter-wave' : ''}`}
                 style={
-                  !reducedMotion && isInView
+                  !reducedMotion && isInView && !hiddenWhileLoading
                     ? { animationDelay: `${(spec.order * 0.14).toFixed(2)}s` }
                     : undefined
                 }
@@ -159,8 +169,8 @@ export function HomeHeroTitle({ id, firstLine, secondLine }: HomeHeroTitleProps)
         }}
       />
 
-      {/* Converging dust motes when Home enters */}
-      {!reducedMotion && !isMobile && (
+      {/* Converging dust motes when Home enters directly without LoadingScreen */}
+      {!reducedMotion && !isMobile && !skipEntrance && (
         <div
           aria-hidden
           className="pointer-events-none absolute -inset-x-6 -inset-y-4 overflow-hidden"
@@ -237,7 +247,9 @@ export function HomeHeroTitle({ id, firstLine, secondLine }: HomeHeroTitleProps)
 
       <h1
         id={id}
-        className="font-display relative text-[clamp(2.9rem,1.6rem+6.1vw,7.4rem)] leading-[0.94] font-bold tracking-tight"
+        className={`font-display relative text-[clamp(2.9rem,1.6rem+6.1vw,7.4rem)] leading-[0.94] font-bold tracking-tight ${
+          hiddenWhileLoading ? 'opacity-0' : 'opacity-100'
+        }`}
       >
         <span className="sr-only">{`${firstLine} ${secondLine}`}</span>
         <span aria-hidden className="block">

@@ -4,36 +4,39 @@
  */
 :root,
 :root[data-experience='ancient'] {
-  /* Ancient Cinematic — Light (Aged Parchment) */
+  /* Ancient Cinematic — Light (Bright Aged Parchment & Bronze) */
   --black: #080706;
   --charcoal-900: #110e0b;
-  --charcoal-700: #24201a;
+  --charcoal-700: #1c1813;
   --gold-300: #e0c27e;
   --gold-500: #c5a059;
-  --gold-800: #70511a;
-  --parchment-100: #f5eedf;
-  --parchment-200: #eae0ca;
+  --gold-800: #6b4b12;
+  --parchment-100: #fcf8ef;
+  --parchment-200: #f3ecdd;
   --stone-400: #bcb19b;
-  --ink-600: #584d3b;
+  --ink-600: #4a3f30;
 
   --bg: var(--parchment-200);
   --bg-elevated: var(--parchment-100);
   --fg: var(--charcoal-700);
   --muted: var(--ink-600);
   --accent: var(--gold-800);
-  --accent-secondary: var(--gold-500);
-  --on-accent: #fff8e7;
-  --accent-soft: rgb(112 81 26 / 0.12);
-  --line: rgb(112 81 26 / 0.28);
-  --glass: rgb(255 250 238 / 0.54);
-  --glass-strong: rgb(250 243 228 / 0.78);
-  --glass-border: rgb(112 81 26 / 0.3);
-  --glass-highlight: rgb(255 253 246 / 0.65);
-  --glow: rgb(176 132 50 / 0.2);
-  --glow-hover: rgb(150 108 34 / 0.45);
-  --shadow: rgb(60 42 14 / 0.16);
-  --vignette: rgb(70 50 20 / 0.22);
-  --grain: 0.22;
+  --accent-secondary: #9c6e1b;
+  --on-accent: #fffaf0;
+  --accent-soft: rgb(107 75 18 / 0.11);
+  --line: rgb(107 75 18 / 0.24);
+  --glass: rgb(255 252 246 / 0.78);
+  --glass-strong: rgb(255 252 246 / 0.9);
+  --glass-border: rgb(107 75 18 / 0.26);
+  --glass-highlight: rgb(255 255 255 / 0.85);
+  --glow: rgb(180 132 45 / 0.16);
+  --glow-hover: rgb(146 102 26 / 0.34);
+  --shadow: rgb(65 46 16 / 0.12);
+  --vignette: rgb(120 90 42 / 0.08);
+  --grain: 0.12;
+
+  --hero-surname-face: #8c5e12;
+  --hero-surname-depth: #422b06;
 
   --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -51,7 +54,7 @@
   /* Ancient Cinematic — Dark (Obsidian & Antique Gold) */
   --bg: #080706;
   --bg-elevated: #120f0c;
-  --fg: var(--parchment-100);
+  --fg: #f5eedf;
   --muted: var(--stone-400);
   --accent: var(--gold-500);
   --accent-secondary: var(--gold-300);
@@ -67,4 +70,7 @@
   --shadow: rgb(0 0 0 / 0.6);
   --vignette: rgb(0 0 0 / 0.74);
   --grain: 0.14;
+
+  --hero-surname-face: var(--accent-secondary);
+  --hero-surname-depth: var(--accent);
 }
