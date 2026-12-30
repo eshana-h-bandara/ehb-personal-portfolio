@@ -1,3 +1,6 @@
+import bizShareImg from '../assets/BizShare.webp'
+import careGiverImg from '../assets/CareGiver.webp'
+import foundItImg from '../assets/FoundIt.webp'
 import type { SectionDefinition, SectionId } from '../types/portfolio'
 import { PROFILE } from './profile'
 
@@ -14,10 +17,17 @@ export interface EducationEntry {
   highlights: string[]
 }
 
+export interface ProjectImage {
+  src: string
+  alt: string
+  caption?: string
+}
+
 export interface ProjectEntry {
   id: string
   name: string
   subtitle: string
+  platform: 'mobile' | 'web' | 'desktop'
   context?: string
   featured?: boolean
   status?: 'completed' | 'upcoming'
@@ -25,6 +35,9 @@ export interface ProjectEntry {
   region?: string
   mapPosition?: { x: number; y: number }
   description: string
+  problem: string
+  solution: string
+  images: ProjectImage[]
   technologies: string[]
   features: string[]
   githubUrl?: string
@@ -53,6 +66,12 @@ export const HOME_DATA = {
   role: PROFILE.role,
   intro:
     'Software Engineering student building full-stack web and mobile applications with Java, Spring Boot, React, TypeScript, and Node.js.',
+  rotatingIntros: [
+    'Software Engineering student building full-stack web and mobile applications with Java, Spring Boot, React, TypeScript, and Node.js.',
+    'Pursuing a Higher Diploma in Software Engineering at IJSE and a Bachelor of Information Technology at the University of Moratuwa.',
+    'Experienced in designing RESTful APIs, database architectures, JWT authentication, and role-based access control.',
+    'Building practical, reliable software across web, mobile, and AI-assisted systems with clean code and modern UI.',
+  ],
   summary:
     'Currently pursuing a Higher Diploma in Software Engineering at IJSE and a Bachelor of Information Technology at the University of Moratuwa, with practical experience in RESTful APIs, database design, JWT authentication, and role-based access control.',
 } as const
@@ -146,12 +165,13 @@ export const PROJECTS_DATA: {
 } = {
   heading: 'Projects',
   intro:
-    'Practical full-stack web and mobile applications built to apply backend security, database integration, and modern user interfaces.',
+    'Practical full-stack web and mobile applications built to solve real-world problems with secure backends, clean databases, and modern user interfaces.',
   entries: [
     {
       id: 'bizshare',
       name: 'BizShare',
       subtitle: 'Mobile Business Marketplace',
+      platform: 'mobile',
       context: 'Academic Project',
       featured: true,
       status: 'completed',
@@ -160,6 +180,17 @@ export const PROJECTS_DATA: {
       mapPosition: { x: 24, y: 30 },
       description:
         'A mobile marketplace application connecting customers with local businesses to discover products and services, manage business profiles, and communicate directly.',
+      problem:
+        'Local small businesses lacked a unified mobile platform to share promotions, verify credibility, and connect directly with nearby customers without complex e-commerce overhead.',
+      solution:
+        'Built a cross-platform React Native & Expo mobile app backed by Firebase Authentication and Cloud Firestore, featuring verified business profiles, promotional feed posts, favorites, and one-tap call/WhatsApp contact.',
+      images: [
+        {
+          src: bizShareImg,
+          alt: 'BizShare mobile app home feed showing verified business promotions',
+          caption: 'Latest Business Posts & Feed',
+        },
+      ],
       technologies: ['React Native', 'Expo', 'TypeScript', 'Firebase'],
       features: [
         'Business profile management, business verification, and product/service listing operations.',
@@ -172,12 +203,25 @@ export const PROJECTS_DATA: {
       id: 'caregiver',
       name: 'CareGiver',
       subtitle: 'Healthcare Service Marketplace',
+      platform: 'web',
+      context: 'Full-Stack Web',
       status: 'completed',
       sequence: 'II',
       region: 'Sanctuary Citadel',
       mapPosition: { x: 56, y: 24 },
       description:
         'A full-stack healthcare marketplace application designed to connect patients with nurses, complete with administrative approval workflows and an AI-powered patient assistant.',
+      problem:
+        'Families seeking trustworthy in-home nursing care struggled with unverified providers, fragmented booking channels, and no centralized portal for credential checks or quick care guidance.',
+      solution:
+        'Engineered a Spring Boot & MySQL web portal secured with Spring Security JWT and RBAC, adding admin nurse-vetting approval flows, GPS/portal access, and an AI patient assistant powered by Ollama and Gemma 3.',
+      images: [
+        {
+          src: careGiverImg,
+          alt: 'CareGiver healthcare portal landing and sign-in interface',
+          caption: 'Patient & Nurse Portal',
+        },
+      ],
       technologies: [
         'Java',
         'Spring Boot',
@@ -199,12 +243,25 @@ export const PROJECTS_DATA: {
       id: 'foundit',
       name: 'Foundit',
       subtitle: 'Lost and Found System',
+      platform: 'web',
+      context: 'MERN + AI Web App',
       status: 'completed',
       sequence: 'III',
       region: 'Observatory Spire',
       mapPosition: { x: 74, y: 54 },
       description:
         'A web-based Lost and Found platform for reporting, browsing, and searching lost and found items with AI-powered item matching.',
+      problem:
+        'Lost and found notices across campuses and communities were scattered across chat groups, making it hard to search structured categories or match vague item descriptions.',
+      solution:
+        'Developed a React, TypeScript, Node.js, Express, and MongoDB platform with email OTP verification, category filtering, real-time chat, and Gemini API matching to pair lost and found reports.',
+      images: [
+        {
+          src: foundItImg,
+          alt: 'Foundit web application showing categorized lost and found item cards',
+          caption: 'Lost & Found Item Directory',
+        },
+      ],
       technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
       features: [
         'AI-powered item matching using the Gemini API to identify potential matches from item descriptions.',
@@ -218,11 +275,15 @@ export const PROJECTS_DATA: {
       id: 'future-1',
       name: 'Uncharted Point',
       subtitle: 'Future Project',
+      platform: 'web',
       status: 'upcoming',
       sequence: 'IV',
       region: 'Northern Frontier',
       mapPosition: { x: 32, y: 66 },
       description: '',
+      problem: '',
+      solution: '',
+      images: [],
       technologies: [],
       features: [],
     },
@@ -230,11 +291,15 @@ export const PROJECTS_DATA: {
       id: 'future-2',
       name: 'Uncharted Point',
       subtitle: 'Future Project',
+      platform: 'web',
       status: 'upcoming',
       sequence: 'V',
       region: 'Sunken Archive',
       mapPosition: { x: 54, y: 78 },
       description: '',
+      problem: '',
+      solution: '',
+      images: [],
       technologies: [],
       features: [],
     },
@@ -242,11 +307,15 @@ export const PROJECTS_DATA: {
       id: 'future-3',
       name: 'Uncharted Point',
       subtitle: 'Future Project',
+      platform: 'web',
       status: 'upcoming',
       sequence: 'VI',
       region: 'Eastern Bastion',
       mapPosition: { x: 82, y: 26 },
       description: '',
+      problem: '',
+      solution: '',
+      images: [],
       technologies: [],
       features: [],
     },

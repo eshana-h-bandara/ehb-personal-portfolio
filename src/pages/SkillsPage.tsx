@@ -3,15 +3,12 @@ import { SectionShell } from '../components/common/SectionShell'
 import { AncientSkillWheels } from '../components/skills/AncientSkillWheels'
 import { MorphPanel } from '../components/transitions/MorphPanel'
 import { MorphWords } from '../components/transitions/MorphWords'
-import { SharedImage } from '../components/transitions/SharedImage'
 import { SKILLS_DATA } from '../data/portfolioData'
-import { SECTION_IMAGES } from '../data/sectionImages'
 import { useTheme } from '../hooks/useTheme'
 
 const CATEGORY_ICONS = [Code2, Layers, Server, Database, Wrench, Cpu]
 
 export function SkillsPage() {
-  const image = SECTION_IMAGES.skills
   const { experienceTheme } = useTheme()
   const isAncient = experienceTheme === 'ancient'
 
@@ -19,10 +16,8 @@ export function SkillsPage() {
     <SectionShell
       id="skills"
       title={SKILLS_DATA.heading}
-      media={image && <SharedImage image={image} hideOnMobileAndTablet />}
-      mediaPosition="right"
     >
-      <p className="mx-auto mt-4 max-w-prose text-base text-muted sm:text-lg lg:mx-0">
+      <p className="mx-auto mt-4 max-w-2xl text-base text-muted sm:text-lg">
         <MorphWords text={SKILLS_DATA.intro} />
       </p>
 

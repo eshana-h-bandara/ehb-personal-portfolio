@@ -1,4 +1,5 @@
 import { LayoutGroup } from 'framer-motion'
+import { useIsMobile } from '../../hooks/useIsMobile'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
 import { GlassPanel } from '../common/GlassPanel'
 import { MusicToggle } from '../common/MusicToggle'
@@ -13,6 +14,7 @@ export interface FloatingNavProps {
 /** 1024px and up: one top pill. Below that: a top bar plus a bottom icon dock. */
 export function FloatingNav({ onOpenThemeSelector }: FloatingNavProps) {
   const { sections, activeIndex, activeSection, goTo } = useSectionNavigation()
+  const isMobile = useIsMobile()
 
   const renderItems = (variant: NavItemProps['variant']) =>
     sections.map((section, index) => (
@@ -39,14 +41,15 @@ export function FloatingNav({ onOpenThemeSelector }: FloatingNavProps) {
             EHB<span className="text-accent">.</span>
           </button>
 
-          <nav aria-label="Sections" className="hidden items-center lg:flex">
-            <LayoutGroup id="nav-label">{renderItems('label')}</LayoutGroup>
-          </nav>
-
-          {/* Names the current section where the dock shows icons only. */}
-          <span aria-hidden className="truncate text-sm font-medium text-muted lg:hidden">
-            {activeSection.title}
-          </span>
+          {!isMobile ? (
+            <nav aria-label="Sections" className="flex items-center">
+              <LayoutGroup id="nav-label">{renderItems('label')}</LayoutGroup>
+            </nav>
+          ) : (
+            <span aria-hidden className="truncate text-sm font-medium text-muted">
+              {activeSection.title}
+            </span>
+          )}
 
           <div className="flex items-center gap-1.5">
             <MusicToggle />
@@ -55,14 +58,16 @@ export function FloatingNav({ onOpenThemeSelector }: FloatingNavProps) {
         </GlassPanel>
       </header>
 
-      <nav
-        aria-label="Sections"
-        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-md lg:hidden"
-      >
-        <GlassPanel className="glass-strong flex rounded-full! p-1.5">
-          <LayoutGroup id="nav-icon">{renderItems('icon')}</LayoutGroup>
-        </GlassPanel>
-      </nav>
+      {isMobile && (
+        <nav
+          aria-label="Sections"
+          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-md"
+        >
+          <GlassPanel className="glass-strong flex rounded-full! p-1.5">
+            <LayoutGroup id="nav-icon">{renderItems('icon')}</LayoutGroup>
+          </GlassPanel>
+        </nav>
+      )}
     </>
   )
 }

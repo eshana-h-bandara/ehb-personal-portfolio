@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { TRANSITION_LOCK_MS } from '../data/motion'
 import { SECTIONS } from '../data/sections'
-import { useIsMobile } from '../hooks/useIsMobile'
 import type { Direction } from '../types/portfolio'
 import { NavigationContext } from './navigationContext'
 
 interface Position {
   index: number
-  /** The section we came from, or null on first load. */
   previous: number | null
   direction: Direction
 }
@@ -17,49 +14,108 @@ function isValidIndex(index: number) {
 }
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
-  const isMobile = useIsMobile()
   const [{ index, previous, direction }, setPosition] = useState<Position>({
     index: 0,
     previous: null,
     direction: 1,
   })
-  // Refs update immediately, so two events in the same frame cannot both move.
   const indexRef = useRef(0)
-  const lockedUntil = useRef(0)
+  const programmaticScrollUntil = useRef(0)
 
-  const pending = useRef<number | undefined>(undefined)
+  const commitIndex = useCallback((target: number) => {
+    const current = indexRef.current
+    if (target === current) return
+    indexRef.current = target
+    setPosition({ index: target, previous: current, direction: target > current ? 1 : -1 })
+  }, [])
 
-  const show = useCallback(
-    (target: number) => {
-      const current = indexRef.current
-      if (target === current) return
-      indexRef.current = target
-      lockedUntil.current = performance.now() + (isMobile ? 80 : TRANSITION_LOCK_MS)
-      setPosition({ index: target, previous: current, direction: target > current ? 1 : -1 })
-    },
-    [isMobile],
-  )
-
-  // A click during a transition waits for it to finish. Only the latest one counts.
   const goTo = useCallback(
     (target: number) => {
       if (!isValidIndex(target)) return
-      window.clearTimeout(pending.current)
-      const wait = lockedUntil.current - performance.now()
-      if (wait <= 0) show(target)
-      else pending.current = window.setTimeout(() => show(target), wait)
+      commitIndex(target)
+      programmaticScrollUntil.current = performance.now() + 1400
+      const sectionEl = document.getElementById(SECTIONS[target].id)
+      if (sectionEl) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const top = Math.max(0, sectionEl.getBoundingClientRect().top + window.scrollY)
+        window.scrollTo({
+          top,
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        })
+      }
     },
-    [show],
+    [commitIndex],
   )
 
   const step = useCallback(
     (amount: Direction) => {
-      if (performance.now() >= lockedUntil.current) goTo(indexRef.current + amount)
+      goTo(indexRef.current + amount)
     },
     [goTo],
   )
 
-  useEffect(() => () => window.clearTimeout(pending.current), [])
+  // Keep active nav section synced immediately with leading + trailing scroll updates
+  useEffect(() => {
+    let trailingTimer = 0
+    let lastCheckAt = 0
+
+    const updateActiveFromScroll = () => {
+      lastCheckAt = performance.now()
+      if (performance.now() < programmaticScrollUntil.current) return
+
+      const probeY = window.innerHeight * 0.4
+      let bestIndex = indexRef.current
+      let bestDist = Number.POSITIVE_INFINITY
+
+      for (let i = 0; i < SECTIONS.length; i++) {
+        const el = document.getElementById(SECTIONS[i].id)
+        if (!el) continue
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          bestIndex = i
+          break
+        }
+        const dist = Math.min(Math.abs(rect.top - probeY), Math.abs(rect.bottom - probeY))
+        if (dist < bestDist) {
+          bestDist = dist
+          bestIndex = i
+        }
+      }
+
+      commitIndex(bestIndex)
+    }
+
+    const onScroll = () => {
+      const now = performance.now()
+      if (now - lastCheckAt >= 48) {
+        updateActiveFromScroll()
+      }
+      window.clearTimeout(trailingTimer)
+      trailingTimer = window.setTimeout(updateActiveFromScroll, 50)
+    }
+
+    const onUserInterrupt = () => {
+      programmaticScrollUntil.current = 0
+    }
+
+    const onScrollEnd = () => {
+      programmaticScrollUntil.current = 0
+      updateActiveFromScroll()
+    }
+
+    updateActiveFromScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scrollend', onScrollEnd, { passive: true })
+    window.addEventListener('wheel', onUserInterrupt, { passive: true })
+    window.addEventListener('touchstart', onUserInterrupt, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scrollend', onScrollEnd)
+      window.removeEventListener('wheel', onUserInterrupt)
+      window.removeEventListener('touchstart', onUserInterrupt)
+      window.clearTimeout(trailingTimer)
+    }
+  }, [commitIndex])
 
   const value = useMemo(
     () => ({

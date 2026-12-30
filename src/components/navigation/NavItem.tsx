@@ -31,13 +31,15 @@ export function NavItem({ section, isActive, variant, onSelect }: NavItemProps) 
         <motion.span
           aria-hidden
           layoutId={`nav-indicator-${variant}`}
-          className="glass-accent absolute inset-0 rounded-full"
+          className="glass-accent absolute inset-0 z-0 rounded-full"
           transition={
-            reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 34 }
+            reducedMotion
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 540, damping: 38, mass: 0.55 }
           }
         />
       )}
-      <span className="relative">
+      <span className="relative z-10">
         {isIcon ? <Icon aria-hidden className="size-5" /> : section.label}
       </span>
     </motion.button>

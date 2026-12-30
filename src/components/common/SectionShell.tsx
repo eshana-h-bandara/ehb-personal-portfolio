@@ -9,18 +9,18 @@ export interface SectionShellProps {
   title: string
   /** Small line above the heading. */
   eyebrow?: string
-  /** The shared image. Sections without one use a centred text layout. */
+  /** Portrait image paired with this section. */
   media?: ReactNode
   /** Which side the media takes on wide screens. On small screens it is on top. */
   mediaPosition?: 'left' | 'right'
-  /** Only enabled for sections whose content may exceed the viewport (Projects). */
+  /** Kept for API compatibility across sections. */
   allowScroll?: boolean
   children?: ReactNode
 }
 
 /**
- * Full-screen frame shared by every section. Fits cleanly to the screen by default;
- * allows internal scrolling only when `allowScroll` is enabled.
+ * Full-width section band used on the scrolling portfolio page.
+ * Animates elements in smoothly once scrolled into view.
  */
 export function SectionShell({
   id,
@@ -28,7 +28,6 @@ export function SectionShell({
   eyebrow,
   media,
   mediaPosition = 'right',
-  allowScroll = false,
   children,
 }: SectionShellProps) {
   const isPresent = useIsPresent()
@@ -37,17 +36,16 @@ export function SectionShell({
 
   return (
     <motion.section
-      layoutScroll
       id={isPresent ? id : undefined}
       aria-labelledby={isPresent ? headingId : undefined}
-      data-section-scroller
-      data-active={isPresent}
-      className={`no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-y-auto overscroll-contain px-6 pt-24 pb-24 sm:px-10 sm:pt-28 lg:px-16 lg:pt-28 lg:pb-8 ${
-        allowScroll ? 'lg:overflow-y-auto' : 'lg:overflow-hidden'
-      }`}
+      initial="enter"
+      whileInView="center"
+      viewport={{ once: true, amount: 'some' }}
+      className="flex min-h-[82dvh] w-full scroll-mt-2 items-center px-6 py-16 sm:px-10 sm:py-20 lg:min-h-dvh lg:px-16 lg:py-20"
     >
       <div
-        className={`my-auto mx-auto -translate-y-6 flex w-full max-w-6xl flex-col gap-5 lg:gap-12 ${          media
+        className={`mx-auto my-auto flex w-full max-w-6xl flex-col gap-5 lg:gap-12 ${
+          media
             ? `${direction} text-center [--heading-justify:center] lg:items-center lg:text-left lg:[--heading-justify:flex-start]`
             : 'text-center [--heading-justify:center]'
         }`}

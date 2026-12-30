@@ -4,7 +4,7 @@ export const PROFILE = {
   role: 'Software Engineering Student & Aspiring Software Engineer',
   targetRole: 'Full-Stack Software Engineer Intern',
   location: 'Panadura, Sri Lanka',
-  cvUrl: '/cv/Eshana-H-Bandara.pdf',
+  cvUrl: `${import.meta.env.BASE_URL}cv/Eshana-H-Bandara.pdf`,
   email: 'eshanahbandara@gmail.com',
   phone: '0776838105',
   github: 'https://github.com/eshana-h-bandara',

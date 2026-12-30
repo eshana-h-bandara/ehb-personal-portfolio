@@ -1,9 +1,9 @@
 import { motion, useIsPresent } from 'framer-motion'
 import { ArrowRight, Download } from 'lucide-react'
 import { Button, LinkButton } from '../components/common/Button'
-import { MorphHeading } from '../components/transitions/MorphHeading'
+import { DustTypewriter } from '../components/home/DustTypewriter'
+import { HomeHeroTitle } from '../components/home/HomeHeroTitle'
 import { MorphText } from '../components/transitions/MorphText'
-import { MorphWords } from '../components/transitions/MorphWords'
 import { SharedImage } from '../components/transitions/SharedImage'
 import { HOME_DATA } from '../data/portfolioData'
 import { PROFILE } from '../data/profile'
@@ -20,32 +20,37 @@ export function HomePage() {
 
   return (
     <motion.section
-      layoutScroll
       id={isPresent ? 'home' : undefined}
       aria-labelledby={isPresent ? 'home-title' : undefined}
-      data-section-scroller
-      data-active={isPresent}
-      className="no-scrollbar flex h-full w-full touch-pan-y touch-pinch-zoom overflow-hidden overscroll-contain px-6 pt-24 pb-24 sm:px-10 sm:pt-28 lg:px-16 lg:pt-28 lg:pb-8"
+      initial="enter"
+      animate="center"
+      className="flex min-h-dvh w-full items-center px-6 pt-24 pb-16 sm:px-10 sm:pt-28 lg:px-16 lg:pt-28 lg:pb-12"
     >
-      <div className="m-auto flex w-full max-w-6xl flex-col justify-between gap-8 lg:gap-10">
-        {/* Main 2-column hero: Left copy & CTAs, Right frameless portrait */}
-        <div className="flex flex-col items-center gap-8 lg:flex-row lg:justify-between lg:gap-12">
-          <div className="min-w-0 flex-1 text-center [--heading-justify:center] lg:text-left lg:[--heading-justify:flex-start]">
+      <div className="m-auto flex w-full max-w-5xl flex-col justify-between gap-6 lg:gap-8">
+        {/* Main 2-column hero: Big name forms from dust near portrait head line, then portrait & typewriter follow */}
+        <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
+          <div className="min-w-0 flex-1 text-center [--heading-justify:center] lg:pt-20 xl:pt-24 lg:text-left lg:[--heading-justify:flex-start]">
             <MorphText order={0}>
-              <p className="mb-2.5 text-xs font-semibold tracking-[0.28em] text-accent uppercase">
+              <p className="mb-2 text-xs font-semibold tracking-[0.28em] text-accent uppercase">
                 {PROFILE.role}
               </p>
             </MorphText>
 
-            <MorphHeading id={isPresent ? 'home-title' : undefined} text={PROFILE.name} />
+            <HomeHeroTitle
+              id={isPresent ? 'home-title' : undefined}
+              firstLine="Eshana H"
+              secondLine="Bandara"
+            />
 
-            <p className="mx-auto mt-4 max-w-prose text-sm leading-relaxed text-muted sm:text-base lg:mx-0">
-              <MorphWords text={HOME_DATA.intro} />
-            </p>
+            <DustTypewriter
+              sentences={HOME_DATA.rotatingIntros}
+              startDelayMs={480}
+              className="mx-auto mt-3.5 max-w-prose lg:mx-0"
+            />
 
             <MorphText
-              order={2}
-              className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+              order={4}
+              className="mt-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
             >
               <Button onClick={() => open('projects')}>
                 View Projects
@@ -63,7 +68,14 @@ export function HomePage() {
             </MorphText>
           </div>
 
-          {image && <SharedImage image={image} hideOnMobileAndTablet />}
+          {image && (
+            <SharedImage
+              image={image}
+              hideOnMobileAndTablet
+              priority
+              enterDelay={0.22}
+            />
+          )}
         </div>
       </div>
     </motion.section>

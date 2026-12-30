@@ -1,6 +1,5 @@
-import aboutImage from '../assets/about.png'
-import homeImage from '../assets/home.png'
-import skillsImage from '../assets/skills.png'
+import aboutImage from '../assets/about.webp'
+import homeImage from '../assets/home.webp'
 import type { SectionId } from '../types/portfolio'
 
 export interface SectionImage {
@@ -13,26 +12,19 @@ export interface SectionImage {
 }
 
 /**
- * Only these three sections have an image. Every file is 2:3 (width:height)
- * so the morph between them never stretches or clips awkwardly.
+ * Only Home and About display a portrait.
  */
 export const SECTION_IMAGES: Partial<Record<SectionId, SectionImage>> = {
   home: {
     src: homeImage,
     alt: 'Eshana H Bandara portrait',
-    frame: 'h-72 w-48 sm:h-96 sm:w-64 lg:h-[40rem] lg:w-90',
+    frame: 'h-72 w-48 sm:h-96 sm:w-64 lg:h-[min(37rem,calc(100dvh-8.5rem))] lg:w-[20.5rem] xl:h-[min(40rem,calc(100dvh-8.5rem))] xl:w-[22.5rem]',
     focus: 0.35,
   },
   about: {
     src: aboutImage,
     alt: 'Eshana H Bandara portrait',
-    frame: 'h-72 w-48 sm:h-88 sm:w-60 lg:h-[45rem] lg:w-[27rem]',
+    frame: 'h-72 w-48 sm:h-88 sm:w-60 lg:h-[min(40rem,calc(100dvh-9rem))] lg:w-[25rem]',
     focus: 0.2,
-  },
-  skills: {
-    src: skillsImage,
-    alt: 'Eshana H Bandara portrait',
-    frame: 'h-72 w-48 sm:h-88 sm:w-60 lg:h-[40rem] lg:w-[21.5rem]',
-    focus: 0.18,
   },
 }

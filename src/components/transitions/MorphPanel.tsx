@@ -16,22 +16,20 @@ export interface MorphPanelProps {
 export function MorphPanel({ index, className = '', children }: MorphPanelProps) {
   const reducedMotion = useReducedMotion()
 
-  const hidden = reducedMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }
+  const hidden = reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.97 }
   const shown = { opacity: 1, y: 0, scale: 1 }
 
   const variants: Variants = {
     enter: hidden,
     center: {
       ...shown,
-      transition: {
-        duration: 0.45,
-        delay: TEXT_ENTER_DELAY + index * TEXT_STAGGER,
-        ease: TRANSITION_EASE,
-      },
-    },
-    exit: {
-      ...hidden,
-      transition: { duration: 0.25, ease: TRANSITION_EASE },
+      transition: reducedMotion
+        ? { duration: 0 }
+        : {
+            duration: 0.4,
+            delay: Math.min(0.28, TEXT_ENTER_DELAY * 0.5 + index * TEXT_STAGGER),
+            ease: TRANSITION_EASE,
+          },
     },
   }
 

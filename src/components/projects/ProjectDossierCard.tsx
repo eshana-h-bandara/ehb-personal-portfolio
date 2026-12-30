@@ -19,7 +19,7 @@ export function ProjectDossierCard({ project, compact = false }: ProjectDossierC
   const isUpcoming = project.status === 'upcoming'
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.article
         key={project.id}
         initial={{ opacity: 0, x: -18, filter: 'blur(4px)' }}

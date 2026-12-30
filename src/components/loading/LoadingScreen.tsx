@@ -1,27 +1,32 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import homeImage from '../../assets/home.png'
-import aboutImage from '../../assets/about.png'
-import skillsImage from '../../assets/skills.png'
+import homeImage from '../../assets/home.webp'
 import { PROFILE } from '../../data/profile'
 
 export interface LoadingScreenProps {
   onComplete: () => void
 }
 
-function preloadImage(src: string): Promise<void> {
+function preloadHeroImage(src: string): Promise<void> {
   return new Promise((resolve) => {
     const img = new Image()
-    img.onload = () => resolve()
+    const finish = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(resolve, resolve)
+      } else {
+        resolve()
+      }
+    }
+    img.onload = finish
     img.onerror = () => resolve()
     img.src = src
-    if (img.complete) resolve()
+    if (img.complete) finish()
   })
 }
 
 /**
- * Full-screen cinematic loading screen that preloads essential assets (fonts +
- * initial portrait images) using real readiness promises without fake percentages.
+ * Lightweight loading screen that waits only for the initial visible hero image
+ * (on desktop viewports) with a tight timeout cap so the portfolio opens immediately.
  */
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const reducedMotion = useReducedMotion()
@@ -29,24 +34,16 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   useEffect(() => {
     let cancelled = false
-    const minDisplay = new Promise<void>((resolve) =>
-      window.setTimeout(resolve, reducedMotion ? 120 : 650),
-    )
-    const fontsReady = document.fonts ? document.fonts.ready.then(() => undefined) : Promise.resolve()
-    const assetsReady = Promise.all([
-      preloadImage(homeImage),
-      preloadImage(aboutImage),
-      preloadImage(skillsImage),
-      fontsReady,
-      minDisplay,
-    ])
+    const isDesktop = !window.matchMedia('(max-width: 1023px)').matches
+    const heroReady = isDesktop ? preloadHeroImage(homeImage) : Promise.resolve()
+    const maxWait = new Promise<void>((resolve) => window.setTimeout(resolve, 1200))
 
-    assetsReady.then(() => {
+    Promise.race([heroReady, maxWait]).then(() => {
       if (cancelled) return
       setExiting(true)
       window.setTimeout(() => {
         if (!cancelled) onComplete()
-      }, reducedMotion ? 80 : 450)
+      }, reducedMotion ? 60 : 180)
     })
 
     return () => {
@@ -61,7 +58,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       aria-label="Loading portfolio"
       initial={{ opacity: 1 }}
       animate={{ opacity: exiting ? 0 : 1 }}
-      transition={{ duration: reducedMotion ? 0.08 : 0.45, ease: [0.65, 0, 0.2, 1] }}
+      transition={{ duration: reducedMotion ? 0.06 : 0.18, ease: [0.65, 0, 0.2, 1] }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-bg px-6 text-fg"
     >
       {/* Subtle ambient glow */}

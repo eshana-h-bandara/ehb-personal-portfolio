@@ -1,53 +1,36 @@
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import aboutImage from './assets/about.webp'
 import { ancientAmbientAudio, readMusicPreference } from './audio/ancientAmbientAudio'
 import { AmbientBackground } from './components/common/AmbientBackground'
-import { LoadingScreen } from './components/loading/LoadingScreen'
 import { FloatingNav } from './components/navigation/FloatingNav'
-import { SectionTransition } from './components/transitions/SectionTransition'
 import { useIsMobile } from './hooks/useIsMobile'
-import { useKeyboardNavigation } from './hooks/useKeyboardNavigation'
 import { useSectionNavigation } from './hooks/useSectionNavigation'
-import { useSwipeNavigation } from './hooks/useSwipeNavigation'
-import { useWheelNavigation } from './hooks/useWheelNavigation'
 import { useTheme } from './hooks/useTheme'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { EducationPage } from './pages/EducationPage'
 import { ExperiencePage } from './pages/ExperiencePage'
 import { HomePage } from './pages/HomePage'
-import { NotFoundPage } from './pages/NotFoundPage'
-import { PortfolioExperiencePage } from './pages/PortfolioExperiencePage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { SkillsPage } from './pages/SkillsPage'
-import type { SectionId } from './types/portfolio'
 
-type AppStage = 'loading' | 'selection' | 'portfolio'
+const PortfolioExperiencePage = lazy(() =>
+  import('./pages/PortfolioExperiencePage').then((m) => ({
+    default: m.PortfolioExperiencePage,
+  })),
+)
 
-function renderSectionPage(id: SectionId) {
-  switch (id) {
-    case 'home':
-      return <HomePage />
-    case 'about':
-      return <AboutPage />
-    case 'skills':
-      return <SkillsPage />
-    case 'education':
-      return <EducationPage />
-    case 'projects':
-      return <ProjectsPage />
-    case 'experience':
-      return <ExperiencePage />
-    case 'contact':
-      return <ContactPage />
-    default:
-      return <NotFoundPage />
-  }
+type AppStage = 'selection' | 'portfolio'
+
+function preloadImageInBackground(src: string) {
+  const img = new Image()
+  img.decoding = 'async'
+  img.src = src
 }
 
 function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => void }) {
-  const { sections, activeIndex, activeSection, direction } = useSectionNavigation()
-  const reducedMotion = useReducedMotion()
+  const { sections, activeIndex, activeSection } = useSectionNavigation()
   const prevSectionRef = useRef(activeSection.id)
 
   useEffect(() => {
@@ -57,48 +40,60 @@ function PortfolioView({ onOpenThemeSelector }: { onOpenThemeSelector: () => voi
     }
   }, [activeSection.id])
 
-  // Attach section gesture & keyboard listeners only while exploring the portfolio.
-  useWheelNavigation()
-  useSwipeNavigation()
-  useKeyboardNavigation()
+  // Warm About portrait image during idle time after initial load.
+  useEffect(() => {
+    const warmSecondaryImages = () => {
+      preloadImageInBackground(aboutImage)
+    }
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(warmSecondaryImages, { timeout: 1200 })
+      return () => window.cancelIdleCallback(idleId)
+    }
+    const timerId = globalThis.setTimeout(warmSecondaryImages, 250)
+    return () => globalThis.clearTimeout(timerId)
+  }, [])
 
   return (
-    <motion.div
-      key="portfolio-view"
-      initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="h-full w-full"
-    >
+    <div className="relative min-h-dvh w-full">
+      {/* Fixed 3D Ancient Horizon background on Home; smoothly blurs into dust across other sections */}
+      <div aria-hidden className="backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden overflow-clip">
+        <AmbientBackground />
+      </div>
+
       <FloatingNav onOpenThemeSelector={onOpenThemeSelector} />
 
-      <main className="backdrop relative h-dvh w-full overflow-hidden">
-        <AmbientBackground />
-
-        <SectionTransition transitionKey={activeSection.id} direction={direction}>
-          {renderSectionPage(activeSection.id)}
-        </SectionTransition>
+      <main className="relative z-10 w-full pb-24 lg:pb-12">
+        <HomePage />
+        <AboutPage />
+        <SkillsPage />
+        <EducationPage />
+        <ProjectsPage />
+        <ExperiencePage />
+        <ContactPage />
       </main>
 
-      {/* Stays mounted so screen readers hear each change. */}
+      {/* Stays mounted so screen readers hear each section change. */}
       <p role="status" className="sr-only">
         {`${activeSection.title}, section ${activeIndex + 1} of ${sections.length}`}
       </p>
-    </motion.div>
+    </div>
   )
 }
 
 export function App() {
-  const [stage, setStage] = useState<AppStage>('loading')
+  const [stage, setStage] = useState<AppStage>('portfolio')
   const { experienceTheme } = useTheme()
   const isMobile = useIsMobile()
-  const handleLoadingComplete = useCallback(() => {
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
     if (experienceTheme === 'ancient' && readMusicPreference()) {
       ancientAmbientAudio.start()
       window.dispatchEvent(new Event('ehb-music-state'))
     }
-    setStage('portfolio')
   }, [experienceTheme])
+
   const handleEnterPortfolio = useCallback(() => {
     if (experienceTheme === 'ancient' && readMusicPreference()) {
       ancientAmbientAudio.start()
@@ -106,6 +101,7 @@ export function App() {
     }
     setStage('portfolio')
   }, [experienceTheme])
+
   const handleOpenThemeSelector = useCallback(() => {
     ancientAmbientAudio.stop()
     window.dispatchEvent(new Event('ehb-music-state'))
@@ -114,19 +110,19 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion={isMobile ? 'always' : 'user'}>
-      {stage === 'loading' && <LoadingScreen onComplete={handleLoadingComplete} />}
-
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {stage === 'selection' && (
           <motion.div
             key="selection-view"
-            initial={isMobile ? { opacity: 1 } : { opacity: 0 }}
+            initial={isMobile || reducedMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={isMobile ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: isMobile ? 0 : 0.35 }}
-            className="h-full w-full"
+            exit={isMobile || reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: isMobile || reducedMotion ? 0 : 0.25 }}
+            className="h-dvh w-full overflow-hidden"
           >
-            <PortfolioExperiencePage onEnter={handleEnterPortfolio} />
+            <Suspense fallback={<div className="h-full w-full" />}>
+              <PortfolioExperiencePage onEnter={handleEnterPortfolio} />
+            </Suspense>
           </motion.div>
         )}
 

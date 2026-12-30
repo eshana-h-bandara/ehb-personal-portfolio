@@ -66,7 +66,7 @@ export function PortfolioExperiencePage({ onEnter }: PortfolioExperiencePageProp
           </p>
         </div>
 
-        <div className="mt-8 grid place-items-center gap-6 sm:grid-cols-3 lg:gap-8">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-6 lg:gap-8">
           {THEME_LIST.map((theme) => (
             <ThemePreviewCard
               key={theme.id}
