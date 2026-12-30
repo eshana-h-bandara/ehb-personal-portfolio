@@ -68,16 +68,13 @@ function PortfolioView({
 
   return (
     <div className="relative min-h-dvh w-full">
-      {/* Fixed 3D Ancient Horizon background fades in behind the solid hero name once formed */}
-      <motion.div
+      {/* Fixed 3D Ancient Horizon background sits ready behind LoadingScreen's fading backdrop */}
+      <div
         aria-hidden
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-        animate={{ opacity: revealOtherElements ? 1 : 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden overflow-clip"
       >
         <AmbientBackground />
-      </motion.div>
+      </div>
 
       <motion.div
         initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
